@@ -1,255 +1,153 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bhaavan Nimmagadda — Strategy &amp; Analytics</title>
-<meta name="description" content="Bhaavan Nimmagadda — strategy and analytics leader with over 5 years in consulting and analytics at PepsiCo and ZS Associates, and co-founder of Recovery Company.">
+<title>Bhaavan Nimmagadda — Seven tests. Judge me by the work.</title>
+<meta name="description" content="Bhaavan Nimmagadda answers seven well-known tests for judging people with real work from ZS, PepsiCo, Recovery Company and products he has built.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --ink:#14161f;--ink-2:#2a2d3a;--paper:#f4efe6;--paper-2:#ebe3d4;
+  --ink:#14161f;--ink-2:#2a2d3a;--paper:#f4efe6;--paper-2:#ebe3d4;--card:#faf6ee;
   --accent:#e2502b;--accent-2:#f2a541;--muted:#6b6658;--line:rgba(20,22,31,.14);
   --display:"Fraunces",Georgia,serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
 }
-html{scroll-behavior:smooth}
-body{font-family:var(--body);font-size:17px;line-height:1.65;color:var(--ink);background:var(--paper);overflow-x:hidden;overflow-wrap:anywhere}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--body);font-size:17px;line-height:1.65;color:var(--ink);background:var(--paper);overflow-x:hidden;overflow-wrap:break-word}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-img,svg,video{max-width:100%;height:auto;display:block}
+img,svg{max-width:100%;height:auto;display:block}
 a{color:inherit}
-.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.narrow{max-width:760px}
 
 /* NAV */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line)}
-header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(244,239,230,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.brand{font-family:var(--display);font-weight:700;font-size:1.25rem;text-decoration:none;letter-spacing:-.02em}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(244,239,230,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .nav{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.25rem;text-decoration:none;letter-spacing:-.02em}
 .brand span{color:var(--accent)}
-.nav-links{display:flex;gap:4px;list-style:none;flex-wrap:wrap}
-.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font-size:.92rem;font-weight:500;transition:background .25s,color .25s}
-.nav-links a:hover{background:var(--ink);color:var(--paper)}
-#menu-toggle{position:absolute;opacity:0;pointer-events:none}
-.menu-btn{display:none;min-height:44px;min-width:44px;align-items:center;justify-content:center;border:1px solid var(--ink);border-radius:999px;padding:0 16px;font-weight:600;font-size:.9rem;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;font-size:.92rem;font-weight:500;transition:background .25s,color .25s}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--ink);color:var(--paper)}
 
 /* HERO */
-.hero{position:relative;padding:clamp(48px,8vw,110px) 0 clamp(70px,10vw,130px);overflow:hidden}
-.hero::after{content:"";position:absolute;right:-10%;top:-20%;width:60%;aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle at 40% 40%,rgba(242,165,65,.55),rgba(226,80,43,.25) 45%,transparent 70%);filter:blur(10px);z-index:0}
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.35fr .9fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero{position:relative;padding:clamp(48px,8vw,104px) 0 clamp(56px,8vw,100px);overflow:hidden}
+.hero::after{content:"";position:absolute;right:-12%;top:-25%;width:60%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,rgba(242,165,65,.5),rgba(226,80,43,.22) 45%,transparent 70%);filter:blur(10px);z-index:0}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.4fr .85fr;gap:clamp(32px,5vw,72px);align-items:center}
 .eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:10px}
 .eyebrow::before{content:"";width:34px;height:2px;background:var(--accent)}
-h1{font-family:var(--display);font-weight:300;font-size:clamp(3rem,9vw,7.4rem);line-height:.92;letter-spacing:-.045em;margin:22px 0 28px}
+h1{font-family:var(--display);font-weight:300;font-size:clamp(2.9rem,8vw,6.4rem);line-height:.95;letter-spacing:-.045em;margin:22px 0 26px}
 h1 em{font-style:italic;font-weight:400;color:var(--accent)}
-h1 strong{font-weight:700;display:block}
-.lede{font-size:clamp(1.08rem,1.6vw,1.3rem);max-width:36ch;color:var(--ink-2)}
+.lede{font-size:clamp(1.06rem,1.5vw,1.24rem);max-width:42ch;color:var(--ink-2)}
+.lede + .lede{margin-top:14px}
 .lede b{font-weight:600;background:linear-gradient(transparent 62%,rgba(242,165,65,.45) 62%)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:1.5px solid var(--ink);transition:transform .25s,background .25s,color .25s}
+.creds-line{margin-top:26px;font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--muted);line-height:1.8}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:1.5px solid var(--ink);transition:transform .25s,background .25s,color .25s}
 .btn:hover{transform:translateY(-3px)}
 .btn.solid{background:var(--ink);color:var(--paper)}
 .btn.solid:hover{background:var(--accent);border-color:var(--accent)}
 .btn.ghost:hover{background:var(--ink);color:var(--paper)}
-.btn svg{width:18px;height:18px}
-.portrait{position:relative;justify-self:end;width:100%;max-width:400px;perspective:900px}
-.portrait .frame{position:relative;border-radius:200px 200px 24px 24px;overflow:hidden;border:2px solid var(--ink);box-shadow:14px 14px 0 var(--accent);transform:rotate(1.5deg);transition:transform .6s cubic-bezier(.2,.8,.2,1),rotate .35s ease-out}
+.portrait{position:relative;justify-self:end;width:100%;max-width:380px}
+.portrait .frame{border-radius:200px 200px 24px 24px;overflow:hidden;border:2px solid var(--ink);box-shadow:14px 14px 0 var(--accent);transform:rotate(1.5deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .portrait:hover .frame{transform:rotate(0) translateY(-6px)}
-.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:saturate(1.05) contrast(1.03)}
-.badge{position:absolute;left:-26px;bottom:34px;background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:12px 16px;font-size:.82rem;line-height:1.35;max-width:210px;transform:rotate(-4deg);box-shadow:6px 6px 0 var(--ink)}
-.badge b{display:block;font-family:var(--display);font-size:1.35rem;color:var(--accent)}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .fade{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 .d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.42s}
-@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-
-/* MARQUEE */
-.ticker{background:var(--ink);color:var(--paper);overflow:hidden;border-block:2px solid var(--ink)}
-.ticker-track{display:flex;gap:48px;white-space:nowrap;padding:16px 0;animation:slide 38s linear infinite;width:max-content}
-.ticker span{font-family:var(--display);font-style:italic;font-size:clamp(1.1rem,2.2vw,1.6rem)}
-.ticker i{color:var(--accent-2);font-style:normal}
-@keyframes slide{to{transform:translateX(-50%)}}
-
-/* SECTIONS */
-section{padding:clamp(70px,10vw,130px) 0;position:relative}
-.sec-head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,60px);align-items:end;margin-bottom:clamp(40px,6vw,72px)}
-h2{font-family:var(--display);font-weight:500;font-size:clamp(2.2rem,5.4vw,4.2rem);line-height:1;letter-spacing:-.035em}
-h2 em{color:var(--accent);font-weight:300}
-.sec-head p{color:var(--muted);max-width:52ch}
-h3{font-family:var(--display);font-weight:500;font-size:clamp(1.4rem,2.4vw,1.9rem);letter-spacing:-.02em;line-height:1.15}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .reveal{opacity:1}
 @supports (animation-timeline: view()){
-  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
 }
 
-/* IMPACT */
-.impact{background:var(--paper-2)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
-.stat{padding:30px 24px 30px 0;border-right:1px solid var(--line);transition:background .3s}
-.stat:last-child{border-right:0}
-.stat:hover{background:rgba(226,80,43,.07)}
-.stat .n{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,5vw,4.2rem);letter-spacing:-.05em;line-height:1;color:var(--ink)}
-.stat .n sup{color:var(--accent);font-size:.45em;vertical-align:top;margin-left:2px}
-.stat p{margin-top:12px;font-size:.93rem;color:var(--ink-2);max-width:26ch}
-.stat small{display:block;margin-top:10px;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.stats + .stats{border-top:1px solid var(--line)}
+/* INDEX OF TESTS */
+.index{background:var(--ink);color:var(--paper);padding:clamp(56px,8vw,96px) 0}
+.index h2{font-family:var(--display);font-weight:500;font-size:clamp(2rem,4.6vw,3.4rem);letter-spacing:-.03em;line-height:1.05;margin-bottom:clamp(28px,4vw,44px)}
+.index h2 em{color:var(--accent-2);font-weight:300}
+.t-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;list-style:none}
+.t-grid a{display:flex;flex-direction:column;gap:10px;height:100%;min-height:150px;padding:22px;border:1px solid rgba(244,239,230,.2);border-radius:20px;text-decoration:none;background:rgba(244,239,230,.03);transition:transform .3s,border-color .3s,background .3s}
+.t-grid a:hover,.t-grid a:focus-visible{transform:translateY(-4px);border-color:var(--accent-2);background:rgba(244,239,230,.07)}
+.t-grid .num{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)}
+.t-grid .q{font-family:var(--display);font-size:1.22rem;line-height:1.25}
+.t-grid .ans{margin-top:auto;font-size:.84rem;color:rgba(244,239,230,.66)}
 
-/* EXPERIENCE */
-.role{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(20px,4vw,64px);padding:clamp(34px,5vw,56px) 0;border-top:1px solid var(--line)}
-.role:last-child{border-bottom:1px solid var(--line)}
-.role-meta .co{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.03em;line-height:1}
-.role-meta .title{margin-top:10px;font-weight:600}
-.role-meta .when{margin-top:8px;font-family:var(--mono);font-size:.78rem;color:var(--muted);letter-spacing:.05em}
-.track{margin-top:26px}
-.track:first-child{margin-top:0}
-.track h4{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
-.track ul{list-style:none}
-.track li{position:relative;padding:12px 0 12px 30px;border-bottom:1px dashed var(--line);transition:padding-left .3s}
-.track li:hover{padding-left:38px}
-.track li::before{content:"";position:absolute;left:0;top:23px;width:16px;height:2px;background:var(--ink);transition:width .3s,background .3s}
-.track li:hover::before{width:24px;background:var(--accent)}
-.track li b{font-weight:600;background:linear-gradient(transparent 62%,rgba(242,165,65,.4) 62%)}
-
-/* VENTURE */
-.venture{background:var(--ink);color:var(--paper);overflow:hidden}
-.venture::before{content:"";position:absolute;inset:auto -15% -40% auto;width:55%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(226,80,43,.45),transparent 65%)}
-.venture h2 em{color:var(--accent-2)}
-.venture .sec-head p{color:rgba(244,239,230,.68)}
-.v-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;perspective:1200px}
-.v-card{position:relative;border:1px solid rgba(244,239,230,.18);border-radius:22px;padding:28px;background:rgba(244,239,230,.03);transition:transform .35s,border-color .35s,background .35s,rotate .35s ease-out}
-.v-card:hover{transform:translateY(-6px) rotate(-.4deg);border-color:var(--accent-2);background:rgba(244,239,230,.06)}
-.v-card .n{font-family:var(--display);font-weight:700;font-size:clamp(2.3rem,4.4vw,3.4rem);letter-spacing:-.04em;color:var(--accent-2);line-height:1}
-.v-card p{margin-top:14px;color:rgba(244,239,230,.82);font-size:.95rem}
-.v-card.wide{grid-column:span 2}
-.v-meta{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.chip{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid currentColor;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
-.venture .chip{color:rgba(244,239,230,.75)}
-
-/* SKILLS */
-.skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.skill{border:2px solid var(--ink);border-radius:22px;padding:28px;background:var(--paper);transition:box-shadow .3s,transform .3s}
-.skill:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--ink)}
-.skill:nth-child(2):hover{box-shadow:8px 8px 0 var(--accent)}
-.skill:nth-child(3):hover{box-shadow:8px 8px 0 var(--accent-2)}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-.tag{padding:6px 12px;border-radius:999px;background:var(--paper-2);font-size:.86rem;font-weight:500}
-.skill .ev{font-size:.88rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px}
-
-/* EDUCATION + CREDENTIALS */
-.edu{background:var(--paper-2)}
-.edu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.edu-item{background:var(--paper);border-radius:22px;padding:30px;border:1px solid var(--line);position:relative;overflow:hidden}
-.edu-item::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;border:16px solid rgba(226,80,43,.12);transition:transform .5s}
-.edu-item:hover::after{transform:scale(1.4)}
-.edu-item .when{font-family:var(--mono);font-size:.75rem;color:var(--accent);letter-spacing:.08em}
-.edu-item h3{margin:8px 0 6px}
-.edu-item .deg{font-weight:600;margin-bottom:14px}
-.edu-item ul{list-style:none}
-.edu-item li{padding:6px 0 6px 20px;position:relative;font-size:.95rem}
-.edu-item li::before{content:"✦";position:absolute;left:0;color:var(--accent);font-size:.75rem;top:9px}
-.edu-item.full{grid-column:1/-1}
-
-.creds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5vw,70px);margin-top:clamp(60px,8vw,100px)}
-.creds h3{margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
-.cred{padding:16px 0;border-bottom:1px solid var(--line)}
-.cred .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
-.cred .top span{font-family:var(--mono);font-size:.76rem;color:var(--muted);font-weight:500}
-.cred p{font-size:.93rem;color:var(--ink-2);margin-top:6px}
-
-/* DIVIDER */
-.divider{display:block;width:100%;height:60px;color:var(--paper-2)}
-.divider.dark{color:var(--ink)}
+/* TEST SECTIONS */
+.test{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--line)}
+.test:nth-of-type(even){background:var(--paper-2)}
+.test-head{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1.58fr);gap:clamp(18px,4vw,56px);margin-bottom:clamp(30px,5vw,56px)}
+.test-no{font-family:var(--display);font-weight:700;font-size:clamp(4rem,10vw,8rem);line-height:.8;letter-spacing:-.06em;color:var(--accent)}
+.test-name{font-family:var(--mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.test-head h2{font-family:var(--display);font-weight:500;font-size:clamp(1.9rem,4.4vw,3.3rem);line-height:1.05;letter-spacing:-.035em}
+.source{margin-top:14px;font-size:.86rem;color:var(--muted);max-width:60ch}
+.source a{color:var(--muted)}
+.intro{margin-top:18px;font-size:1.08rem;color:var(--ink-2);max-width:60ch}
+.stories{display:grid;gap:22px;margin-left:calc((100% - clamp(18px,4vw,56px)) * .21 + clamp(18px,4vw,56px))}
+.story{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,42px)}
+.story h3{font-family:var(--display);font-weight:500;font-size:clamp(1.35rem,2.4vw,1.8rem);letter-spacing:-.02em;line-height:1.15;margin-bottom:6px}
+.story .role{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.story p{margin-top:12px}
+.story p:first-of-type{margin-top:0}
+.story h3 + p{margin-top:14px}
+.story .result{font-family:var(--display);font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.35;padding:16px 0 4px;border-top:2px solid var(--ink);margin-top:20px}
+.story .result b{color:var(--accent);font-weight:700}
+.story .note{font-size:.9rem;color:var(--muted);font-style:italic}
+.story ul,.story ol{margin-top:14px;list-style:none;counter-reset:n}
+.story li{position:relative;padding:11px 0 11px 30px;border-bottom:1px dashed var(--line)}
+.story li:last-child{border-bottom:0}
+.story ul li::before{content:"";position:absolute;left:0;top:23px;width:16px;height:2px;background:var(--accent)}
+.story ol li{counter-increment:n}
+.story ol li::before{content:counter(n);position:absolute;left:0;top:11px;font-family:var(--mono);font-size:.8rem;color:var(--accent)}
+.story li b,.story p b{font-weight:600}
+.belief{font-family:var(--display);font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2;letter-spacing:-.02em}
+.belief em{color:var(--accent)}
+.story .link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;min-height:44px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent)}
+.story .link:hover{color:var(--accent)}
+.pill{display:inline-block;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--ink);margin-left:8px;vertical-align:middle}
 
 /* CONTACT */
-.contact{text-align:left;padding-bottom:60px}
-.big{font-family:var(--display);font-weight:300;font-size:clamp(2.6rem,8vw,6.6rem);line-height:.95;letter-spacing:-.045em}
+.contact{padding:clamp(70px,10vw,130px) 0 60px}
+.big{font-family:var(--display);font-weight:300;font-size:clamp(2.5rem,7.4vw,6rem);line-height:.98;letter-spacing:-.045em;margin-top:18px}
 .big em{color:var(--accent)}
-.contact .cta{margin-top:40px}
+.contact p{margin-top:22px;font-size:1.12rem;color:var(--ink-2);max-width:46ch}
 footer{border-top:1px solid var(--line);padding:28px 0;font-size:.85rem;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-/* TEXT ANIMATIONS — ported from React Bits (SplitText, BlurText, ScrollFloat, ShinyText, GradientText, DecryptedText, CountUp), tuned for a subtle feel */
+/* TEXT ANIMATIONS (React Bits SplitText / ScrollFloat style) */
 .rb-word{display:inline-block;white-space:nowrap}
 .rb-char{display:inline-block}
 .rb-on .rb-split .rb-char{opacity:0;transform:translateY(14px);transition:opacity .5s ease-out var(--d),transform .5s cubic-bezier(.215,.61,.355,1) var(--d)}
 .rb-on .rb-split.rb-in .rb-char{opacity:1;transform:none}
-.rb-on .rb-blur .rb-word{opacity:0;filter:blur(4px);transform:translateY(6px)}
-.rb-on .rb-blur.rb-in .rb-word{animation:rbBlur .6s ease-out var(--d) forwards}
-@keyframes rbBlur{to{opacity:1;filter:blur(0);transform:none}}
-.rb-on .rb-float .rb-char{opacity:0;transform:translateY(.3em);transition:opacity .6s ease-out var(--d),transform .6s cubic-bezier(.215,.61,.355,1) var(--d)}
-.rb-on .rb-float.rb-in .rb-char{opacity:1;transform:none}
-.rb-shiny{color:rgba(244,239,230,.8);background:linear-gradient(120deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 58%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:rbShine 9s linear infinite}
-.rb-shiny i{-webkit-text-fill-color:var(--accent-2)}
-@keyframes rbShine{from{background-position:100% 0}to{background-position:-100% 0}}
-.rb-gradient{background:linear-gradient(90deg,var(--accent),#ea6a35,var(--accent));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:rbGrad 14s linear infinite;padding-right:.08em}
-@keyframes rbGrad{from{background-position:0% 50%}to{background-position:200% 50%}}
-.stat .n,.v-card .n{font-variant-numeric:tabular-nums}
-
-/* UI COMPONENTS — ported from Skiper UI (scroll progress, progressive blur, text roll navigation, card stack scroll) and daisyUI (hover 3D, aura) */
-.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
-header::after{content:"";position:absolute;left:0;right:0;top:100%;height:28px;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(to bottom,#000 10%,transparent);mask-image:linear-gradient(to bottom,#000 10%,transparent)}
-.roll{display:inline-block;position:relative;overflow:hidden;line-height:1.35}
-.roll .r1,.roll .r2{display:block;white-space:nowrap}
-.roll .r2{position:absolute;left:0;top:100%}
-.roll .ch{display:inline-block;transition:transform .42s cubic-bezier(.65,0,.35,1) var(--d)}
-.nav-links a:hover .ch,.nav-links a:focus-visible .ch{transform:translateY(-100%)}
-.stacked .role{position:sticky;background:#faf6ee;border:1px solid var(--line);border-radius:26px;padding:clamp(26px,4vw,48px);margin-bottom:28px;box-shadow:0 -14px 34px -22px rgba(20,22,31,.45);transform-origin:50% 0}
-.stacked .role:last-child{margin-bottom:0;border-bottom:1px solid var(--line)}
-.glare::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.3),transparent 60%);opacity:var(--go,0);transition:opacity .4s}
-@property --aura{syntax:'<angle>';inherits:false;initial-value:0deg}
-.aura{position:relative;animation:auraGlow 3.2s ease-in-out infinite}
-.aura::before{content:"";position:absolute;inset:-4px;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from var(--aura),transparent 0 50%,var(--accent-2) 72%,var(--accent) 88%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:auraSpin 4s linear infinite}
-@keyframes auraSpin{to{--aura:360deg}}
-@keyframes auraGlow{0%,100%{box-shadow:0 0 0 0 rgba(226,80,43,0)}50%{box-shadow:0 0 24px 2px rgba(226,80,43,.3)}}
 
 /* RESPONSIVE */
-@media (max-width:980px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stat:nth-child(2){border-right:0}
-  .stat{border-bottom:1px solid var(--line)}
-  .skills-grid{grid-template-columns:1fr 1fr}
-  .v-grid{grid-template-columns:1fr 1fr}
-}
-@media (max-width:768px){
-  .menu-btn{display:inline-flex}
-  .nav{flex-wrap:wrap}
-  .nav-links{display:none;width:100%;flex-direction:column;padding:6px 0 14px}
-  #menu-toggle:checked ~ .nav-links{display:flex}
+@media (max-width:860px){
   .hero-grid{grid-template-columns:1fr}
-  .portrait{justify-self:start;max-width:320px;order:-1;margin-left:24px}
-  .badge{left:-20px}
-  .sec-head,.role,.creds{grid-template-columns:1fr}
-  .edu-list{grid-template-columns:1fr}
-  .skills-grid{grid-template-columns:1fr}
-  .v-card.wide{grid-column:auto}
-  .v-grid{grid-template-columns:1fr}
+  .portrait{justify-self:start;max-width:300px;order:-1;margin-left:8px}
+  .test-head{grid-template-columns:1fr}
+  .stories{margin-left:0}
 }
 @media (max-width:480px){
   body{font-size:16px}
-  .stats{grid-template-columns:1fr}
-  .stat{border-right:0;padding-right:0}
-  .portrait{max-width:260px;margin-left:20px}
-  .badge{max-width:170px;padding:10px 12px}
-  .btn{width:100%;justify-content:center}
+  .nav-links a{padding:0 12px}
+  .btn{width:100%}
+  .portrait{max-width:240px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
-<style data-shipfolio-guard="">img,video,canvas,svg{max-width:100%}html,body{overflow-x:clip}</style></head>
+</head>
 <body>
 <div class="progress" aria-hidden="true"></div>
 
 <header>
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="#top">Bhaavan<span>.</span></a>
-    <input type="checkbox" id="menu-toggle" aria-label="Toggle menu">
-    <label class="menu-btn" for="menu-toggle">Menu</label>
     <ul class="nav-links">
-      <li><a href="#impact">Impact</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#venture">Venture</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#education">Education</a></li>
+      <li><a href="#tests">The tests</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -259,255 +157,281 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:28px;p
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow fade">Strategy · Pricing · Analytics</span>
-        <h1 id="hero-title" class="fade d1">Bhaavan <em>Nimmagadda</em><strong>turns data into growth.</strong></h1>
-        <p class="lede fade d2">A strategy and analytics leader with <b>over 5 years</b> across consulting and analytics at <b>PepsiCo</b> and <b>ZS Associates</b> — translating complex performance metrics into pricing and commercial decisions that senior stakeholders act on. Now co-founding a D2C wellness brand.</p>
+        <span class="eyebrow fade">Bhaavan Nimmagadda</span>
+        <h1 id="hero-title" class="fade d1">Seven tests. <em>Judge me by the work.</em></h1>
+        <p class="lede fade d2">People use simple questions to size each other up. I chose or adapted <b>seven</b> and answered each with something I've done.</p>
+        <p class="lede fade d2">They're rules of thumb, not formal assessments, so I won't tell you I passed. Here's the evidence. You decide.</p>
+        <p class="creds-line fade d3">5+ years in consulting and analytics at ZS and PepsiCo · Co-founder, Recovery Company · President, Masters' Union Consulting Club</p>
         <div class="cta fade d3">
-          <a class="btn solid" href="#impact">See the impact</a>
-          <a class="btn ghost" href="http://www.linkedin.com/in/bhaavan-nimmagadda" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"></path></svg>
-            LinkedIn</a>
-          <a class="btn ghost" href="https://github.com/bhaavannimmagadda2027-commits" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"></path></svg>
-            GitHub</a>
+          <a class="btn solid" href="#tests">See the tests</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
         </div>
       </div>
       <figure class="portrait fade d4">
         <div class="frame">
-          <img src="assets/headshot.jpg" alt="Portrait of Bhaavan Nimmagadda" width="400" height="500">
+          <img src="assets/headshot.jpg" alt="Portrait of Bhaavan Nimmagadda" width="380" height="475">
         </div>
-        <figcaption class="badge"><b>$4M</b>incremental sales unlocked through pricing analytics at PepsiCo</figcaption>
       </figure>
     </div>
   </section>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>Revenue Growth Management <i>✦</i></span><span>Pricing Strategy <i>✦</i></span><span>Promo ROI <i>✦</i></span><span>Decision Analytics <i>✦</i></span><span>Performance Marketing <i>✦</i></span><span>D2C Unit Economics <i>✦</i></span>
-      <span>Revenue Growth Management <i>✦</i></span><span>Pricing Strategy <i>✦</i></span><span>Promo ROI <i>✦</i></span><span>Decision Analytics <i>✦</i></span><span>Performance Marketing <i>✦</i></span><span>D2C Unit Economics <i>✦</i></span>
-    </div>
-  </div>
-
-  <section class="impact" id="impact" aria-labelledby="impact-title">
+  <section class="index" id="tests" aria-labelledby="tests-title">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <h2 id="impact-title">Impact, <em>in numbers.</em></h2>
-        <p>Measurable outcomes from pricing, promotion and reporting work at PepsiCo and ZS Associates.</p>
-      </div>
-      <div class="stats reveal">
-        <div class="stat"><div class="n">$4M</div><p>Incremental beverage sales from regression-led pricing decisions.</p><small>PepsiCo</small></div>
-        <div class="stat"><div class="n">36<sup>%</sup></div><p>Sharper competitive benchmarking accuracy by validating competitor threat.</p><small>PepsiCo</small></div>
-        <div class="stat"><div class="n">$135K</div><p>Saved annually with a centralized Power BI dashboard replacing 9 manual reports.</p><small>ZS Associates</small></div>
-        <div class="stat"><div class="n">2,000+</div><p>Annual hours optimized by automating 60+ business reports across 6 teams.</p><small>ZS Associates</small></div>
-      </div>
-      <div class="stats reveal">
-        <div class="stat"><div class="n">180</div><p>SKUs covered in end-to-end price elasticity analysis across the USA.</p><small>PepsiCo</small></div>
-        <div class="stat"><div class="n">20<sup>%</sup></div><p>Better sales-attribution accuracy by modelling own &amp; competitor prices as one variable.</p><small>PepsiCo</small></div>
-        <div class="stat"><div class="n">$450M</div><p>Promotional spend re-optimized for a 1% ROI lift by moving 13% to high-return channels.</p><small>ZS Associates</small></div>
-        <div class="stat"><div class="n">8x</div><p>Lifetime ROAS across 10 Meta ad creatives — vs a 5X industry average.</p><small>Recovery Company</small></div>
-      </div>
+      <h2 id="tests-title">The seven tests, <em>and what answers them.</em></h2>
+      <ol class="t-grid">
+        <li><a href="#client"><span class="num">01 · The client test</span><span class="q">Would you put me in front of your client?</span><span class="ans">ZS · PepsiCo · Triveni</span></a></li>
+        <li><a href="#raise-the-bar"><span class="num">02 · Raise the bar</span><span class="q">Would I make the team around me more effective?</span><span class="ans">ZS · PepsiCo</span></a></li>
+        <li><a href="#learning"><span class="num">03 · The learning test</span><span class="q">Can I learn something new and build on what I already know?</span><span class="ans">Restaurant Growth Planner</span></a></li>
+        <li><a href="#animal"><span class="num">04 · The animal test</span><span class="q">Do I take the work further than I need to?</span><span class="ans">Shiprocket · Founder's Office</span></a></li>
+        <li><a href="#sunday"><span class="num">05 · The Sunday test</span><span class="q">Would you come in on a Sunday because I was there?</span><span class="ans">TBM Stories</span></a></li>
+        <li><a href="#contrarian"><span class="num">06 · The contrarian test</span><span class="q">What do I believe that few people agree with?</span><span class="ans">Virtual Retail OS</span></a></li>
+        <li><a href="#airport"><span class="num">07 · The airport test</span><span class="q">If we were stuck at an airport, would you be glad I was there?</span><span class="ans">Recovery Company</span></a></li>
+      </ol>
     </div>
   </section>
 
-  <section id="experience" aria-labelledby="exp-title">
+  <!-- 1. CLIENT -->
+  <section class="test" id="client" aria-labelledby="t1">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <h2 id="exp-title">Where the <em>work</em> happened.</h2>
-        <p>From decision analytics in pharma marketing to revenue growth management for one of the world's largest beverage portfolios.</p>
-      </div>
-
-      <article class="role reveal">
-        <div class="role-meta">
-          <h3 class="co">PepsiCo</h3>
-          <p class="title">Associate Manager</p>
-          <p class="when">Jun’24 – May’26 · Hyderabad</p>
-        </div>
+      <div class="test-head reveal">
+        <div class="test-no" aria-hidden="true">01</div>
         <div>
-          <div class="track">
-            <h4>Revenue Growth Management</h4>
-            <ul>
-              <li>Generated <b>$4M in incremental sales</b> for PepsiCo beverages by applying advanced regression analysis to strategic pricing decisions.</li>
-              <li>Enhanced competitive benchmarking accuracy by <b>36%</b> by validating competitor threat, sharpening KAMs’ pricing strategy.</li>
-              <li>Improved sales-attribution accuracy by <b>20%</b> by grouping own and competitor prices into one variable, strengthening executive pricing decisions.</li>
-              <li>Increased promo ROI by <b>5%</b> by identifying profitable promotion weeks from historical sales and promo patterns.</li>
-              <li>Owned end-to-end stakeholder engagement and delivered price elasticity analysis of <b>180 SKUs</b> across the USA.</li>
-            </ul>
-          </div>
-          <div class="track">
-            <h4>AI Initiatives</h4>
-            <ul>
-              <li>Led AI initiatives and saved <b>160 annual hours</b> by building a Python + AI tool that executes regression models.</li>
-              <li>Restructured pricing insight generation for <b>40 KAMs</b>, moving them from quarterly to monthly strategy.</li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
-      <article class="role reveal">
-        <div class="role-meta">
-          <h3 class="co">ZS Associates</h3>
-          <p class="title">Associate Consultant – Decision Analytics</p>
-          <p class="when">Nov’20 – May’24 · Pune</p>
-        </div>
-        <div>
-          <div class="track">
-            <h4>Data Analytics &amp; Process Optimization</h4>
-            <ul>
-              <li>Improved promo ROI by <b>1% on $450M</b> of promotional spend by shifting 13% of spend from low-return to high-return channels.</li>
-              <li>Reduced patient drop-off from the drug by <b>2%</b> by restructuring Salesforce-user touchpoints across therapies.</li>
-              <li>Saved <b>$135K annually</b> by building a centralized Power BI dashboard for 6 teams, replacing 9 manual reports.</li>
-              <li>Optimized <b>2,000+ annual hours</b> by automating 60+ business reports across 6 teams with Power BI and VBA.</li>
-            </ul>
-          </div>
-          <div class="track">
-            <h4>Leadership &amp; Program Delivery</h4>
-            <ul>
-              <li>Delivered an <b>error-free deployment</b> by leading User Acceptance Testing for data encryption across 40+ datasets.</li>
-              <li>Earned promotion to Associate Consultant for high client satisfaction; led a <b>team of 6</b> delivering marketing mix projects.</li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
-      <article class="role reveal">
-        <div class="role-meta">
-          <h3 class="co">P+U Architects</h3>
-          <p class="title">Intern – Junior Architect</p>
-          <p class="when">2019 – 20</p>
-        </div>
-        <div>
-          <div class="track">
-            <ul>
-              <li>Delivered client-centric architectural designs across <b>6 housing projects</b>, shaped around each client’s taste and needs.</li>
-              <li>Collaborated with the founder to realize conceptual designs as client-ready deliverables.</li>
-            </ul>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <svg class="divider dark" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 60V30c240-40 480 30 720 10s480-50 720-10v30z"></path></svg>
-  <section class="venture" id="venture" aria-labelledby="venture-title">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2 id="venture-title">Recovery Company — <em>built, not just advised.</em></h2>
-        <p>Co-founder of a D2C recovery and wellness brand, live on Shopify with 8 sourced SKUs. Managing the end-to-end P&amp;L.</p>
-      </div>
-      <div class="v-meta reveal">
-        <span class="chip">Co-Founder</span><span class="chip">Jul’26 – Present</span><span class="chip">Brand Build &amp; Growth</span><span class="chip">Performance Marketing</span>
-      </div>
-      <div class="v-grid">
-        <div class="v-card wide reveal"><div class="n">₹11.5L</div><p>Revenue across 1000+ orders in the first ~6 weeks of launch, scaled through Facebook and Instagram ads.</p></div>
-        <div class="v-card reveal"><div class="n">8x</div><p>Lifetime ROAS across 10 Meta ad creatives — 60% above the 5X industry average.</p></div>
-        <div class="v-card reveal"><div class="n">15x</div><p>ROAS recovering ~25% of lost checkout revenue by re-targeting abandoned-cart audiences.</p></div>
-        <div class="v-card reveal"><div class="n">40→20%</div><p>RTO cut in half against a ~30% industry average, via prepaid incentives and order-confirmation checks.</p></div>
-        <div class="v-card reveal"><div class="n">48hrs</div><p>Delivery time, down from 5 days, by partnering with dark stores — lifting orders 4% in major cities.</p></div>
-        <div class="v-card wide reveal"><div class="n">28%</div><p>Landed cost as a share of retail for the 2 hero SKUs, prioritized after screening 20+ products across 10 parameters.</p></div>
-      </div>
-    </div>
-  </section>
-  <svg class="divider dark" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)"><path fill="currentColor" d="M0 60V30c240-40 480 30 720 10s480-50 720-10v30z"></path></svg>
-
-  <section id="skills" aria-labelledby="skills-title">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2 id="skills-title">The <em>toolkit.</em></h2>
-        <p>Grouped by how they’re used — with where each one shows up in the work.</p>
-      </div>
-      <div class="skills-grid">
-        <div class="skill reveal">
-          <h3>Commercial &amp; Pricing Strategy</h3>
-          <div class="tags"><span class="tag">Commercial and Pricing Strategy</span><span class="tag">Revenue Growth</span><span class="tag">Competitive Intelligence</span></div>
-          <p class="ev">Revenue Growth Management at PepsiCo: price elasticity, competitor benchmarking and promo planning.</p>
-        </div>
-        <div class="skill reveal">
-          <h3>Data &amp; Analytics</h3>
-          <div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">Data-Driven Decision Making</span></div>
-          <p class="ev">Python + AI regression tool at PepsiCo; centralized Power BI dashboards and report automation at ZS Associates.</p>
-        </div>
-        <div class="skill reveal">
-          <h3>Productivity &amp; Automation</h3>
-          <div class="tags"><span class="tag">Excel</span><span class="tag">PowerPoint</span><span class="tag">VBA</span></div>
-          <p class="ev">VBA alongside Power BI to automate 60+ business reports across 6 teams at ZS Associates.</p>
+          <p class="test-name">The client test</p>
+          <h2 id="t1">Would you put me in front of your client?</h2>
+          <p class="source">Adapted from the <a href="https://caseinterview.com/airplane-test" target="_blank" rel="noopener noreferrer">airplane test</a> used in consulting hiring, which asks whether a candidate is "client safe".</p>
+          <p class="intro">For me, it starts with listening: understand the request, find the need behind it, then deliver.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <svg class="divider" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 60L1440 0v60z"></path></svg>
-  <section class="edu" id="education" aria-labelledby="edu-title">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2 id="edu-title">Learning &amp; <em>leading.</em></h2>
-        <p>An architect by training, a strategist by practice — and a captain on the side.</p>
-      </div>
-      <div class="edu-list">
-        <article class="edu-item reveal">
-          <p class="when">2026 – Present · Gurugram</p>
-          <h3>Masters’ Union</h3>
-          <p class="deg">PGP in Technology and Business Management</p>
-          <ul>
-            <li>President, Masters’ Union Consulting Club (1 of 470)</li>
-            <li>Manoj Kohli merit-based scholarship — 25% (5% of the batch)</li>
-            <li>Winner of the cohort-wide Drop-Shipping Challenge to ideate, launch and scale a D2C business</li>
-          </ul>
+      <div class="stories">
+        <article class="story reveal">
+          <h3>ZS: look beyond the request</h3>
+          <p>A client wanted patients to keep using its support app for longer. I compared app use across its three patient-service areas to see where it was strongest and weakest.</p>
+          <p>I recommended moving sales-force support from women's health to oncology. After the change, the team called patients to hear what worked and what didn't, and to explain the app's features.</p>
+          <p class="result">App use rose by <b>4%</b>, and patient drop-off from the drug fell by <b>2%</b>.</p>
+          <p class="note">I was promoted to Associate Consultant for high client satisfaction and led a team of six on marketing mix projects. In 2024, I was 1 of 35+ associate consultants selected to represent the ZS India team at the client's location in Chicago.</p>
         </article>
-        <article class="edu-item reveal">
-          <p class="when">2015 – 2020 · Odisha</p>
-          <h3>National Institute of Technology, Rourkela</h3>
-          <p class="deg">Bachelor of Planning &amp; Architecture · 7.21/10</p>
-          <ul>
-            <li>President, Student Activity Center (1 of 900)</li>
-            <li>Championship-winning captain in 2018-19 and 3-time national champion of Inter-NIT Kabaddi (2016-17, 19)</li>
-            <li>President, Student Activity Center – Technical Society; organized Innovision-2016 with a footfall of 1,300</li>
-          </ul>
+        <article class="story reveal">
+          <h3>PepsiCo: give account managers insights more often</h3>
+          <p>I restructured how we produced pricing insights for 40 key account managers, our internal stakeholders. They could then plan monthly instead of quarterly.</p>
+          <p class="result">From <b>quarterly</b> to <b>monthly</b> pricing strategy for 40 account managers.</p>
+          <p class="note">I owned end-to-end stakeholder engagement and delivered price elasticity analysis for 180 SKUs across the USA. Pricing decisions built on this analysis generated $4M in incremental sales. I received PepsiCo's "Acting as Owner" SMILES award for stakeholder engagement and project initiatives.</p>
         </article>
-        <article class="edu-item full reveal">
-          <p class="when">2010 – 2015 · Gudivada</p>
-          <h3>Triveni Public School</h3>
-          <p class="deg">Class XII – 95.3% (CBSE) · Class X – 93% (Andhra Pradesh State Board)</p>
-          <ul>
-            <li>Sports Convener (1 of 600); organized a sports fest with 300+ participants</li>
-            <li>Head Boy from 2011-13</li>
-            <li>99th percentile in India in the International Maths Olympiad</li>
-          </ul>
+        <article class="story reveal">
+          <h3>Triveni Public School: listen before advising</h3>
+          <p class="role">Head of Career Services</p>
+          <p>Triveni is my family's school. I started this work while studying at NIT Rourkela, when my father began referring parents who wanted guidance to me. It has been about eight years now.</p>
+          <p>I spoke with both parents and students to understand what the student wanted from life. Then I suggested courses, exams and fields of study that could lead there. A team runs this work now, and I still help from time to time.</p>
+          <p class="result">About <b>800 families</b> guided so far.</p>
         </article>
       </div>
+    </div>
+  </section>
 
-      <div class="creds">
-        <div class="reveal">
-          <h3>Certifications</h3>
-          <div class="cred">
-            <div class="top">Strategy Consulting Virtual Experience Program — BCG <span>2020</span></div>
-            <p>Structured problem-solving: defining the core business problem before analyzing data or building solutions. Contingency planning to protect recommendations when execution constraints arise.</p>
-          </div>
-          <div class="cred">
-            <div class="top">New Market Initiatives — Yale School of Business <span>2020</span></div>
-            <p>Product and service innovation to create value; forward and backward integration to capture it.</p>
-          </div>
+  <!-- 2. RAISE THE BAR -->
+  <section class="test" id="raise-the-bar" aria-labelledby="t2">
+    <div class="wrap">
+      <div class="test-head reveal">
+        <div class="test-no" aria-hidden="true">02</div>
+        <div>
+          <p class="test-name">The raise-the-bar test</p>
+          <h2 id="t2">Would I make the team around me more effective?</h2>
+          <p class="source">One of three questions Amazon asked when hiring, from <a href="https://media.corporate-ir.net/media_files/irol/97/97664/reports/Shareholderletter98.pdf" target="_blank" rel="noopener noreferrer">Jeff Bezos's 1998 shareholder letter</a>.</p>
         </div>
-        <div class="reveal">
-          <h3>Recognition</h3>
-          <div class="cred">
-            <div class="top">“Acting as Owner” SMILES Award — PepsiCo <span>2026</span></div>
-            <p>For excellent stakeholder engagement and project initiatives.</p>
-          </div>
-          <div class="cred">
-            <div class="top">Selected to represent ZS-India in Chicago <span>2024</span></div>
-            <p>1 of 35+ associate consultants chosen to represent the ZS-India team at the client location.</p>
-          </div>
+      </div>
+      <div class="stories">
+        <article class="story reveal">
+          <h3>ZS: save time across six teams</h3>
+          <p>At ZS, I replaced manual reporting with tools that whole teams could use.</p>
+          <ul>
+            <li><b>60+ reports automated.</b> Using Power BI and VBA, I saved 2,000+ hours a year across six teams.</li>
+            <li><b>Nine manual reports became one dashboard.</b> Six teams used the same Power BI dashboard, saving $135K a year.</li>
+          </ul>
+          <p class="result"><b>2,000+</b> hours and <b>$135K</b> saved every year, across six teams, not just one.</p>
+        </article>
+        <article class="story reveal">
+          <h3>PepsiCo: fix a problem nobody asked me to fix</h3>
+          <p>Our pricing models covered seven drinks categories. Each had to be started by hand, so progress depended on someone being there to start the next one.</p>
+          <p>Nobody had asked for a fix. I built a Python and AI tool that runs the models in sequence, starting each one when the last finishes.</p>
+          <p class="result">Each quarter's run now takes <b>10 days instead of 20</b>, saving about 40 hours a quarter, or <b>160 hours a year</b>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. LEARNING -->
+  <section class="test" id="learning" aria-labelledby="t3">
+    <div class="wrap">
+      <div class="test-head reveal">
+        <div class="test-no" aria-hidden="true">03</div>
+        <div>
+          <p class="test-name">The learning test</p>
+          <h2 id="t3">Can I learn something new and build on what I already know?</h2>
+          <p class="source">Learning ability is a common hiring criterion. Building on what I already know is my addition.</p>
         </div>
+      </div>
+      <div class="stories">
+        <article class="story reveal">
+          <h3>Restaurant Growth Planner</h3>
+          <p>I was already comfortable using AI and building automation tools. My MBA showed me a different use for AI: building a product around a business problem.</p>
+          <p>So I built Growth Planner with AI coding tools. It helps restaurant owners price and promote their dishes to suit their goal: growing dine-in, Talabat or both. It brings together my <b>past experience with regression modelling</b> and <b>what I'm learning about AI in business</b>.</p>
+          <p>Owners upload their own data. The planner then suggests prices, promotions and Talabat ads, with a seven-day calendar.</p>
+          <p><b>The first version wasn't good enough.</b> It treated the effect of ads as cause and effect. It could also give a price-sensitivity number without enough evidence. The rebuild addressed both problems.</p>
+          <p>Now, when past prices haven't varied enough, it says so: <i>"Insufficient variation to estimate reliable price elasticity."</i> It doesn't use a made-up number to make a decision. Each restaurant's data and models stay separate, and an admin must approve the results before they're published.</p>
+          <p class="note">Not affiliated with or endorsed by Talabat.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ANIMAL -->
+  <section class="test" id="animal" aria-labelledby="t4">
+    <div class="wrap">
+      <div class="test-head reveal">
+        <div class="test-no" aria-hidden="true">04</div>
+        <div>
+          <p class="test-name">The animal test</p>
+          <h2 id="t4">Do I take the work further than I need to?</h2>
+          <p class="source">A startup hiring test from Paul Graham's essay <a href="https://paulgraham.com/start.html" target="_blank" rel="noopener noreferrer">"How to Start a Startup"</a>.</p>
+        </div>
+      </div>
+      <div class="stories">
+        <article class="story reveal">
+          <h3>Shiprocket: a strategy built from the filings up</h3>
+          <p>For a Masters' Union strategy project, our six-person group had to recommend Shiprocket's next move. I led the research and the strategy.</p>
+          <ul>
+            <li><b>Started with the filings.</b> Shiprocket's RHP (its pre-IPO prospectus) and latest investor presentation, then competitor filings and industry reports, including how couriers and sellers affect profits.</li>
+            <li><b>Found the gap.</b> Shiprocket wanted to be an all-in-one e-commerce operating system, yet only 8.8% of its core sellers bought a second service.</li>
+            <li><b>Kept developing the answer.</b> An earlier version proposed one plan and one bill. The final one moved Shiprocket forward along the seller's value chain, into storefront hosting, so it's present at every step of selling online.</li>
+            <li><b>The recommendation.</b> Merchants shipping 300+ orders a month get free storefront hosting for the first year if they pay for marketing and fulfilment. From Year 3, hosting stays free above ₹10 lakh GMV; otherwise it costs ₹6,000 a year.</li>
+            <li><b>Tested the numbers.</b> Assuming ₹50 crore in funding and growth from 2,500 to 25,000 merchants over five years, the plan reached operating breakeven in month 18 and recovered the ₹50 crore by month 36. We also tested what happens if the assumptions change. These are projections, not results.</li>
+          </ul>
+          <p class="result">Our group won the presentation competition for <b>best idea</b> and <b>best strategy</b> with this plan.</p>
+          <p class="note">Group 1: Mokssh Jaiin, Siddharth Srivastava, Khyati Chaturvedi, Sumit Singh, Shirin Kaul and Bhaavan Nimmagadda. Student project, not commissioned or adopted by Shiprocket.</p>
+        </article>
+        <article class="story reveal">
+          <h3>Founder's Office: a back office for marketplace sellers <span class="pill">Early stage</span></h3>
+          <p class="role">Co-founder · leading the build</p>
+          <p>Ankit Singhal and I co-founded Founder's Office for solo founders who sell online in India, starting with Amazon. We shaped the strategy together, and I'm leading the build. These founders run their business across many separate tools. Many don't know their real profit on each product, or when a marketplace owes them money.</p>
+          <p>Instead of another dashboard, it works through WhatsApp, like having a founder's office: it finds money owed, shows profit by product and region, and does the follow-up work.</p>
+          <ul>
+            <li><b>Built to be hard to replace.</b> It starts by recovering money sellers are owed. That needs access to their sales, fees and settlements, so it can then become their reconciled record of sales, fees and tax. Removing it would mean losing their books, history and claims at once.</li>
+            <li><b>Proving the problem first.</b> Before pitching, we're backing each problem with evidence: official policies, news coverage and real seller complaints.</li>
+          </ul>
+          <p class="note">We're preparing a pre-seed pitch to VCs for a grant. Amazon first, then Flipkart, Meesho and quick commerce.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SUNDAY -->
+  <section class="test" id="sunday" aria-labelledby="t5">
+    <div class="wrap">
+      <div class="test-head reveal">
+        <div class="test-no" aria-hidden="true">05</div>
+        <div>
+          <p class="test-name">The Sunday test</p>
+          <h2 id="t5">Would you come into the office on a Sunday because I was there?</h2>
+          <p class="source">A hiring test associated with Stripe, described in Sam Altman's <a href="https://blog.samaltman.com/how-to-hire" target="_blank" rel="noopener noreferrer">"How to hire"</a>.</p>
+          <p class="intro">You'd have to answer that one. What I can show you is how I like to spend time with people: asking what they're building and what they've learned.</p>
+        </div>
+      </div>
+      <div class="stories">
+        <article class="story reveal">
+          <h3>TBM Stories: The Builders' Mindset</h3>
+          <p>Ankit Singhal and I created TBM Stories to learn from founders and young builders. We ask about their experiences and how those lessons could help us build our own ideas.</p>
+          <p>We've recorded conversations, but haven't released any yet. They're planned as a podcast on YouTube.</p>
+          <p class="note">Hosted by Ankit Singhal &amp; Bhaavan Nimmagadda.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CONTRARIAN -->
+  <section class="test" id="contrarian" aria-labelledby="t6">
+    <div class="wrap">
+      <div class="test-head reveal">
+        <div class="test-no" aria-hidden="true">06</div>
+        <div>
+          <p class="test-name">The contrarian test</p>
+          <h2 id="t6">What do I believe that few people agree with?</h2>
+          <p class="source">Adapted from Peter Thiel's interview question, <a href="https://fs.blog/the-single-best-interview-question-you-can-ask/" target="_blank" rel="noopener noreferrer">"What important truth do very few people agree with you on?"</a></p>
+        </div>
+      </div>
+      <div class="stories">
+        <article class="story reveal">
+          <p>Most people think the best online shopping gets you to a product as quickly as possible.</p>
+          <p class="belief">I think that sometimes, <em>looking around is part of what makes shopping worthwhile.</em></p>
+          <p>I believe online shopping will soon move from phone screens to eyewear. When it does, we'll shop in one of two ways: <b>explore, or say exactly what we need and have it delivered.</b></p>
+          <p>I want to help people get ready for that shift. I'd start where exploring adds the most: accessories, and shopping people do together, such as for weddings and trips.</p>
+        </article>
+        <article class="story reveal">
+          <h3>Why a 3D mall?</h3>
+          <ol>
+            <li><b>Discovery feels natural again.</b> On phones, apps often suggest products based on what we've bought and what they predict we'll buy next. A mall lets us look around and come across things ourselves. If we already know what we need, a guide can take us to the exact shelf. Once we're there, brands compete to be our choice for that product instead of trying to steer us to a different category.</li>
+            <li><b>Shopping can be social and fun.</b> Quick commerce is built mainly for speed, and social shopping is still a small part of much of e-commerce. A 3D mall can combine the convenience of online shopping with the fun of going out together.</li>
+            <li><b>A business group can bring its brands together.</b> Shoppers can discover more of the group's products and services, and use reward points across its businesses. That gives the group more chances to cross-sell.</li>
+          </ol>
+          <p><b>How it would stay natural:</b> brands could pay for better spots, on the shelf or around the mall, but every paid spot would be clearly labelled. Shoppers could always tell what a brand paid for from what they found themselves. This is planned, not built.</p>
+        </article>
+        <article class="story reveal">
+          <h3>Virtual Retail OS: shopping as a place <span class="pill">Prototype</span></h3>
+          <p>I'm building a 3D mall you explore on your phone. You drive a cart through the mall, step inside selected stores and browse their aisles. Products from different stores go into one cart, with one bill.</p>
+          <p>You choose how to shop:</p>
+          <ul>
+            <li><b>Explore:</b> drive through the mall and see what you find.</li>
+            <li><b>Quick:</b> jump straight to the store or shelf you need. You can also ask for a product or store by voice in supported browsers.</li>
+          </ul>
+          <p>The prototype includes accessories and simulated shopping with friends. It also tries out ads that don't interrupt you and simulated rewards for shopping, dining and travel across one business group. The guide can take you to one product at a time. Full shopping lists, consistent brand-by-brand comparisons, eyewear support and dedicated wedding and trip shopping aren't built yet.</p>
+          <p class="note">Working prototype, still being developed. I built it on my own with AI coding tools. Products, friends, rewards and orders are simulated, and no payments are taken.</p>
+          <a class="link" href="https://virtual-retail-os.vercel.app" target="_blank" rel="noopener noreferrer">Try the prototype →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. AIRPORT -->
+  <section class="test" id="airport" aria-labelledby="t7">
+    <div class="wrap">
+      <div class="test-head reveal">
+        <div class="test-no" aria-hidden="true">07</div>
+        <div>
+          <p class="test-name">The airport test</p>
+          <h2 id="t7">If we were stuck at an airport, would you be glad I was there?</h2>
+          <p class="source">From the <a href="https://caseinterview.com/airplane-test" target="_blank" rel="noopener noreferrer">airplane test</a>, which asks whether you'd enjoy a long trip with someone. Being useful when plans go wrong is my addition.</p>
+          <p class="intro">My take: I should be good company, and useful when plans go wrong.</p>
+        </div>
+      </div>
+      <div class="stories">
+        <article class="story reveal">
+          <h3>When plans go wrong: Recovery Company</h3>
+          <p class="role">Co-founder · digital marketing</p>
+          <p>Our online recovery and wellness brand had a problem: too many orders were coming back undelivered. This is known as return to origin, or RTO.</p>
+          <p>Some customers who ordered on Monday were still waiting on Thursday or Friday. When we called them, some told us they'd bought from a platform that could deliver faster. We worked on both returned orders and slow delivery:</p>
+          <ul>
+            <li><b>Fewer returned orders:</b> we offered incentives to pay upfront and added order-confirmation checks. RTO fell from 40% to 20%, compared with an industry average of about 30%.</li>
+            <li><b>Faster delivery:</b> we asked Shiprocket about dark stores (small local warehouses) near the areas with the most orders. Using them cut delivery from five days to 48 hours and increased orders by 4% in major cities.</li>
+          </ul>
+          <p class="result">RTO halved, from <b>40% to 20%</b>. Delivery cut from <b>five days to 48 hours</b>.</p>
+          <p><b>My part:</b> as co-founder, I ran all of our digital marketing: Meta ads, shortlisting videos, building campaigns, setting budgets, and reworking campaigns based on which ones brought in sales. Across 10 Meta ad creatives, we reached an 8x lifetime return on ad spend.</p>
+          <p class="note">Built with Ankit Singhal, Aarya Gaidhani, Medha Mridul, Sudharshan Rajou, Rudissh Kanna Ganesh and Rishab Advani.</p>
+          <a class="link" href="https://www.recoverycompany.in/" target="_blank" rel="noopener noreferrer">Visit Recovery Company →</a>
+        </article>
+        <article class="story reveal">
+          <h3>When there's nothing to fix</h3>
+          <p>Ask me about literature, tennis, wall climbing or cars. If there's a match on, make it tennis, cricket, kabaddi or F1.</p>
+          <p>I've also played kabaddi at national level, and I was a champion at the 2018–19 Inter-NIT tournament.</p>
+        </article>
       </div>
     </div>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
-      <span class="eyebrow">Get in touch</span>
-      <h2 id="contact-title" class="big reveal" style="margin-top:20px">Let’s talk <em>growth.</em></h2>
+      <span class="eyebrow">Your turn</span>
+      <h2 id="contact-title" class="big reveal">You've seen the work. <em>What's your test?</em></h2>
+      <p>Ask me the question you use to judge people. I'll answer it with something I've done.</p>
       <div class="cta">
-        <a class="btn solid aura" href="mailto:bhaavan.nimmagadda2027@mastersunion.org">bhaavan.nimmagadda2027@mastersunion.org</a>
+        <a class="btn solid" href="mailto:bhaavan.nimmagadda2027@mastersunion.org">Email me</a>
         <a class="btn ghost" href="http://www.linkedin.com/in/bhaavan-nimmagadda" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a class="btn ghost" href="https://github.com/bhaavannimmagadda2027-commits" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
@@ -523,152 +447,33 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:28px;p
 </footer>
 
 <script>
-/* Text animations ported from React Bits (reactbits.dev): SplitText, BlurText, DecryptedText, ScrollFloat, CountUp, ShinyText, GradientText — tuned for a subtle feel */
 (function(){
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce)return;
-  var root=document.documentElement;root.classList.add('rb-on');
-  var jobs=[];
-  function textNodes(el){var out=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null);var n;while((n=w.nextNode()))if(n.nodeValue.trim())out.push(n);return out;}
-  function split(el,mode,step){
-    el.setAttribute('aria-label',el.textContent.replace(/\s+/g,' ').trim());
-    var i=0;
-    textNodes(el).forEach(function(tn){
-      var frag=document.createDocumentFragment();
-      tn.nodeValue.split(/(\s+)/).forEach(function(part){
-        if(!part)return;
-        if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(' '));return;}
-        var w=document.createElement('span');w.className='rb-word';w.setAttribute('aria-hidden','true');
-        if(mode==='chars'){
-          Array.from(part).forEach(function(ch){var s=document.createElement('span');s.className='rb-char';s.textContent=ch;s.style.setProperty('--d',(i++*step)+'ms');w.appendChild(s);});
-        }else{w.textContent=part;w.style.setProperty('--d',(i++*step)+'ms');}
-        frag.appendChild(w);
-      });
-      tn.parentNode.replaceChild(frag,tn);
-    });
-  }
-  function watch(el,fn){jobs.push({el:el,fn:fn});}
-
-  /* SplitText — hero headline */
-  var h1=document.querySelector('.hero h1');
-  if(h1){h1.classList.remove('fade','d1');split(h1,'chars',14);h1.classList.add('rb-split');watch(h1,function(){h1.classList.add('rb-in');});}
-
-  /* BlurText — hero intro */
-  var lede=document.querySelector('.hero .lede');
-  if(lede){lede.classList.remove('fade','d2');split(lede,'words',12);lede.classList.add('rb-blur');watch(lede,function(){setTimeout(function(){lede.classList.add('rb-in');},200);});}
-
-  /* DecryptedText — eyebrow labels */
-  var glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  document.querySelectorAll('.eyebrow').forEach(function(el){
-    var final=el.textContent;el.setAttribute('aria-label',final);
-    watch(el,function(){
-      var shown=0,id=setInterval(function(){
-        shown+=1.5;
-        el.textContent=Array.from(final).map(function(c,i){return(i<shown||/[\s·]/.test(c))?c:glyphs[(Math.random()*glyphs.length)|0];}).join('');
-        if(shown>=final.length){clearInterval(id);el.textContent=final;}
-      },35);
-    });
-  });
-
-  /* ScrollFloat — section headings */
-  document.querySelectorAll('.sec-head h2').forEach(function(h){
-    split(h,'chars',10);h.classList.add('rb-float');watch(h,function(){h.classList.add('rb-in');});
-  });
-
-  /* CountUp — impact numbers */
-  document.querySelectorAll('.stat .n, .v-card .n, .badge b').forEach(function(el){
-    if(/→/.test(el.textContent))return;
-    var tn=null;for(var k=0;k<el.childNodes.length;k++){var c=el.childNodes[k];if(c.nodeType===3&&/\d/.test(c.nodeValue)){tn=c;break;}}
-    if(!tn)return;
-    var orig=tn.nodeValue,m=orig.match(/^([^\d]*)(\d[\d,]*(?:\.\d+)?)([\s\S]*)$/);if(!m)return;
-    var target=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,comma=m[2].indexOf(',')>-1;
-    function fmt(v){var s=comma?v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}):v.toFixed(dec);return m[1]+s+m[3];}
-    el.setAttribute('aria-label',el.textContent);
-    tn.nodeValue=fmt(0);
-    watch(el,function(){
-      var t0=performance.now(),dur=1100;
-      (function tick(now){var p=Math.min(1,(now-t0)/dur),e=p===1?1:1-Math.pow(1-p,3);
-        tn.nodeValue=p<1?fmt(target*e):orig;if(p<1)requestAnimationFrame(tick);})(t0);
-    });
-  });
-
-  /* ShinyText — ticker; GradientText — contact accent */
-  document.querySelectorAll('.ticker span').forEach(function(s){s.classList.add('rb-shiny');});
-  var g=document.querySelector('.contact .big em');if(g)g.classList.add('rb-gradient');
-
-  /* run each animation once its element reaches the viewport or has been scrolled past */
-  var pending=jobs.slice(),ticking=false;
-  function check(){
-    ticking=false;
-    var lim=innerHeight*0.9;
-    pending=pending.filter(function(j){
-      if(j.el.getBoundingClientRect().top<lim){j.fn();return false;}
-      return true;
-    });
-    if(!pending.length){removeEventListener('scroll',onScroll);removeEventListener('resize',onScroll);}
-  }
-  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(check);}}
-  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
-  check();
-})();
-
-/* UI components ported from Skiper UI (scroll progress, text roll navigation, card stack scroll) and daisyUI (hover 3D) */
-(function(){
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* Scroll progress — bar fills as the page is read */
   var bar=document.querySelector('.progress');
   function progress(){var h=document.documentElement.scrollHeight-innerHeight;if(bar)bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,scrollY/h)):0)+')';}
+  addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);progress();
 
-  /* Text roll navigation — letters roll up to a copy of the word on hover */
-  document.querySelectorAll('.nav-links a').forEach(function(a){
-    var t=a.textContent.trim();a.setAttribute('aria-label',t);
-    var roll=document.createElement('span');roll.className='roll';roll.setAttribute('aria-hidden','true');
-    ['r1','r2'].forEach(function(cls){
-      var row=document.createElement('span');row.className=cls;
-      Array.from(t).forEach(function(ch,i){var s=document.createElement('span');s.className='ch';s.textContent=ch;s.style.setProperty('--d',(i*22)+'ms');row.appendChild(s);});
-      roll.appendChild(row);
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce)return;
+  /* SplitText (React Bits style) on the hero headline */
+  var h1=document.querySelector('.hero h1');if(!h1)return;
+  document.documentElement.classList.add('rb-on');
+  h1.classList.remove('fade','d1');
+  h1.setAttribute('aria-label',h1.textContent.replace(/\s+/g,' ').trim());
+  var i=0,w=document.createTreeWalker(h1,NodeFilter.SHOW_TEXT,null),nodes=[],n;
+  while((n=w.nextNode()))if(n.nodeValue.trim())nodes.push(n);
+  nodes.forEach(function(tn){
+    var frag=document.createDocumentFragment();
+    tn.nodeValue.split(/(\s+)/).forEach(function(part){
+      if(!part)return;
+      if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(' '));return;}
+      var word=document.createElement('span');word.className='rb-word';word.setAttribute('aria-hidden','true');
+      Array.from(part).forEach(function(ch){var s=document.createElement('span');s.className='rb-char';s.textContent=ch;s.style.setProperty('--d',(i++*14)+'ms');word.appendChild(s);});
+      frag.appendChild(word);
     });
-    a.textContent='';a.appendChild(roll);
+    tn.parentNode.replaceChild(frag,tn);
   });
-
-  /* Card stack scroll — experience cards stick once fully read, and the next card slides over */
-  var exp=document.getElementById('experience'),roles=exp?[].slice.call(exp.querySelectorAll('.role')):[];
-  function layout(){roles.forEach(function(r,i){r.style.top=Math.min(84+i*16,innerHeight-r.offsetHeight-16)+'px';});stack();}
-  function stack(){
-    if(reduce)return;
-    for(var i=0;i<roles.length-1;i++){
-      var a=roles[i].getBoundingClientRect(),b=roles[i+1].getBoundingClientRect();
-      var p=Math.min(1,Math.max(0,(a.bottom-b.top)/a.height));
-      roles[i].style.scale=String(1-0.05*p);
-    }
-  }
-  if(roles.length>1){
-    exp.classList.add('stacked');
-    if('ResizeObserver' in window){var ro=new ResizeObserver(layout);roles.forEach(function(r){ro.observe(r);});}
-  }
-
-  var ticking=false;
-  function frame(){ticking=false;progress();if(roles.length>1)stack();}
-  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(frame);}},{passive:true});
-  addEventListener('resize',function(){progress();if(roles.length>1)layout();});
-  progress();if(roles.length>1)layout();
-
-  /* Hover 3D — portrait and venture cards tilt toward the pointer with a soft glare */
-  if(reduce||!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
-  function tilt(host,el,max){
-    el.classList.add('glare');
-    host.addEventListener('pointermove',function(e){
-      var r=host.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-      var rx=-y*2*max,ry=x*2*max,ang=Math.sqrt(rx*rx+ry*ry);
-      el.style.rotate=ang<.01?'none':(rx.toFixed(3)+' '+ry.toFixed(3)+' 0 '+ang.toFixed(2)+'deg');
-      el.style.setProperty('--gx',((x+.5)*100).toFixed(1)+'%');el.style.setProperty('--gy',((y+.5)*100).toFixed(1)+'%');el.style.setProperty('--go','1');
-    });
-    host.addEventListener('pointerleave',function(){el.style.rotate='none';el.style.setProperty('--go','0');});
-  }
-  var pf=document.querySelector('.portrait'),fr=pf&&pf.querySelector('.frame');if(fr)tilt(pf,fr,7);
-  document.querySelectorAll('.v-card').forEach(function(c){tilt(c,c,5);});
+  h1.classList.add('rb-split');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){h1.classList.add('rb-in');});});
 })();
 </script>
-
 </body></html>
