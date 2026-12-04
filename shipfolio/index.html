@@ -13,7 +13,7 @@
   --accent:#e2502b;--accent-2:#f2a541;--muted:#6b6658;--line:rgba(20,22,31,.14);
   --display:"Fraunces",Georgia,serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
 }
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:80px;scrollbar-gutter:stable}
 body{font-family:var(--body);font-size:17px;line-height:1.65;color:var(--ink);background:var(--paper);overflow-x:hidden;overflow-wrap:break-word}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -34,13 +34,13 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(2
 .nav-links a:hover,.nav-links a:focus-visible{background:var(--ink);color:var(--paper)}
 
 /* HERO: pinned stage, the tests orbit the portrait as you scroll */
-.hero{position:relative;height:300vh}
-.stage{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);overflow:hidden}
+.hero{position:relative}
+.stage{position:relative;height:calc(100vh - 64px);height:calc(100svh - 64px);min-height:560px;overflow:hidden}
 .stage::after{content:"";position:absolute;right:-8%;top:-30%;width:62%;aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle at 40% 40%,rgba(242,165,65,.55),rgba(226,80,43,.24) 45%,transparent 70%);filter:blur(10px);z-index:0;pointer-events:none}
 .stage-grid{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:center;gap:clamp(16px,3vw,40px)}
 .hero-copy{position:relative;z-index:20;pointer-events:none}
-.hero h1{font-size:clamp(3rem,7.2vw,6.4rem);margin:0 0 26px}
+.hero h1{font-size:clamp(3rem,6.4vw,5.8rem);margin:0 0 26px}
 .hero h1 em{display:block}
 .hero .creds-line{margin-top:0;font-size:clamp(.8rem,1vw,.9rem);max-width:40ch;color:var(--ink-2)}
 .orbit{position:relative;height:100%;min-height:0;left:clamp(0px,5.5vw,96px)}
@@ -61,7 +61,11 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(2
 .placard .p-q{font-family:var(--display);font-weight:500;font-size:calc(var(--w) * .1);line-height:1.18;letter-spacing:-.01em}
 .placard .p-a{margin-top:auto;font-size:calc(var(--w) * .062);line-height:1.35;color:var(--ink-2);padding-top:8px;border-top:1px solid rgba(20,22,31,.14)}
 .placard:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.4fr .85fr;gap:clamp(32px,5vw,72px);align-items:center}
+.down{position:absolute;left:50%;bottom:clamp(14px,3vh,30px);z-index:30;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+.down i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:rgba(244,239,230,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .25s,color .25s;animation:nudge 2.2s ease-in-out infinite}
+.down:hover i,.down:focus-visible i{background:var(--ink);color:var(--paper)}
+.down svg{width:18px;height:18px}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 .eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:10px}
 .eyebrow::before{content:"";width:34px;height:2px;background:var(--accent)}
 h1{font-family:var(--display);font-weight:300;font-size:clamp(2.9rem,8vw,6.4rem);line-height:.95;letter-spacing:-.045em;margin:22px 0 26px}
@@ -88,27 +92,42 @@ h1 em{font-style:italic;font-weight:400;color:var(--accent)}
   .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
 }
 
-/* SLIDE-UP SHEET: a test's write-up rises from the bottom when its card is clicked */
-.sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:min(1120px,100%);max-width:100%;height:min(90vh,100%);height:min(90svh,100%);max-height:none;
-  padding:0;border:0;border-radius:28px 28px 0 0;background:var(--paper);color:var(--ink);overflow:hidden;
-  box-shadow:0 -24px 60px -20px rgba(20,22,31,.35);transform:translateY(100%);transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+/* FOCUS CARD: the clicked placard grows into a centred glass panel; the page behind blurs and steps back */
+.sheet{position:fixed;inset:0;margin:auto;width:min(940px,calc(100vw - 32px));height:fit-content;max-width:none;max-height:min(86vh,940px);max-height:min(86svh,940px);
+  padding:0;color:var(--ink);overflow:hidden;border-radius:34px;border:1px solid rgba(255,255,255,.75);
+  background:linear-gradient(155deg,rgba(255,255,255,.66),rgba(255,255,255,.34) 50%,rgba(255,255,255,.5));
+  -webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -20px 40px rgba(255,255,255,.2),0 40px 100px -30px rgba(20,22,31,.45),0 4px 14px rgba(20,22,31,.08);
+  transform-origin:0 0;will-change:transform}
+@supports (corner-shape:squircle){.sheet{corner-shape:squircle;border-radius:56px}}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(90% 45% at 15% 0%,rgba(255,255,255,.7),transparent 60%),radial-gradient(60% 40% at 100% 100%,rgba(242,165,65,.16),transparent 70%)}
 .sheet[open]{display:flex;flex-direction:column}
-.sheet.up{transform:none}
-.sheet::backdrop{background:rgba(20,22,31,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background .5s,backdrop-filter .5s}
-.sheet.up::backdrop{background:rgba(20,22,31,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.sheet-bar{position:relative;flex:none;height:52px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
-.sheet-grip{width:44px;height:5px;border-radius:99px;background:rgba(20,22,31,.2)}
-.sheet-close{position:absolute;right:14px;top:4px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;transition:background .25s,color .25s}
+.sheet.anim{transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.sheet::backdrop{background:rgba(244,239,230,0);transition:background .5s}
+.sheet.up::backdrop{background:rgba(244,239,230,.28)}
+html.focus header,html.focus main,html.focus footer,html.focus .progress{filter:blur(12px) saturate(.85);opacity:.75;transform:scale(.94)}
+header,main,footer{transition:filter .6s cubic-bezier(.2,.8,.2,1),opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.sheet-bar{position:relative;z-index:2;flex:none;height:0}
+.sheet-grip{display:none}
+.sheet-close{position:absolute;right:18px;top:16px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(20,22,31,.25);background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;transition:background .25s,color .25s,opacity .3s}
 .sheet-close:hover,.sheet-close:focus-visible{background:var(--ink);color:var(--paper)}
-.sheet-body{flex:1;overflow-y:auto;overscroll-behavior:contain}
-.sheet .test{padding:clamp(28px,5vw,56px) 0 clamp(48px,7vw,80px);border-top:0;background:transparent}
-.sheet .test-head,.sheet .story{opacity:0;transform:translateY(40px)}
+.sheet-body{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.sheet .wrap{padding:0 clamp(20px,4vw,52px)}
+.sheet .test{padding:clamp(30px,5vw,56px) 0 clamp(40px,6vw,64px);border-top:0;background:transparent}
+.sheet .test-head{grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,36px);padding-right:44px}
+.sheet .test-no{font-size:clamp(3.4rem,8vw,6rem)}
+.sheet .stories{margin-left:0}
+.sheet .story{background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 30px -20px rgba(20,22,31,.3)}
+.sheet .test-head,.sheet .story,.sheet-close{opacity:0;transform:translateY(40px)}
+.sheet-close{transform:none}
+.sheet.up .sheet-close{opacity:1;transition-delay:.35s}
 .sheet.up .test-head,.sheet.up .story{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
-.sheet.up .test-head{animation-delay:.18s}
-.sheet.up .story:nth-child(1){animation-delay:.3s}
-.sheet.up .story:nth-child(2){animation-delay:.42s}
-.sheet.up .story:nth-child(3){animation-delay:.54s}
-.sheet.up .story:nth-child(n+4){animation-delay:.66s}
+.sheet.up .test-head{animation-delay:.32s}
+.sheet.up .story:nth-child(1){animation-delay:.44s}
+.sheet.up .story:nth-child(2){animation-delay:.56s}
+.sheet.up .story:nth-child(3){animation-delay:.68s}
+.sheet.up .story:nth-child(n+4){animation-delay:.8s}
 html.locked{overflow:hidden}
 
 /* TEST SECTIONS */
@@ -144,6 +163,78 @@ html.locked{overflow:hidden}
 .story .link:hover{color:var(--accent)}
 .pill{display:inline-block;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--ink);margin-left:8px;vertical-align:middle}
 
+/* RESUME VIEW */
+.cv-sec{position:relative;padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
+.cv-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,60px);align-items:end;margin-bottom:clamp(40px,6vw,68px)}
+.cv-head h2{font-family:var(--display);font-weight:500;font-size:clamp(2.2rem,5.2vw,4rem);line-height:1;letter-spacing:-.035em}
+.cv-head h2 em{color:var(--accent);font-weight:300}
+.cv-head p{color:var(--muted);max-width:50ch}
+.cv-sec h3{font-family:var(--display);font-weight:500;font-size:clamp(1.35rem,2.3vw,1.8rem);letter-spacing:-.02em;line-height:1.15}
+.jobs{display:grid}
+.job{position:sticky;display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(20px,4vw,64px);padding:clamp(26px,4vw,48px);margin-bottom:28px;background:#faf6ee;border:1px solid var(--line);border-radius:26px;box-shadow:0 -14px 34px -22px rgba(20,22,31,.45);transform-origin:50% 0}
+.job:last-child{margin-bottom:0}
+.job-meta .co{font-weight:700;font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.03em;line-height:1}
+.job-meta .title{margin-top:10px;font-weight:600}
+.job-meta .when{margin-top:8px;font-family:var(--mono);font-size:.78rem;color:var(--muted);letter-spacing:.05em}
+.track + .track{margin-top:26px}
+.track h4{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.track ul{list-style:none}
+.track li{position:relative;padding:12px 0 12px 30px;border-bottom:1px dashed var(--line);transition:padding-left .3s}
+.track li:hover{padding-left:38px}
+.track li::before{content:"";position:absolute;left:0;top:23px;width:16px;height:2px;background:var(--ink);transition:width .3s,background .3s}
+.track li:hover::before{width:24px;background:var(--accent)}
+.track li b,.vent li b{font-weight:600;background:linear-gradient(transparent 62%,rgba(242,165,65,.4) 62%)}
+.venture{background:var(--ink);color:var(--paper);overflow:hidden;border-top:0}
+.venture::before{content:"";position:absolute;inset:auto -15% -30% auto;width:55%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(226,80,43,.4),transparent 65%);pointer-events:none}
+.venture .cv-head h2 em{color:var(--accent-2)}
+.venture .cv-head p{color:rgba(244,239,230,.68)}
+.vent{position:relative;border:1px solid rgba(244,239,230,.18);border-radius:26px;padding:clamp(24px,3.5vw,40px);background:rgba(244,239,230,.04)}
+.vent + .proj-grid{margin-top:18px}
+.vent-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.venture h3{font-size:clamp(1.6rem,3vw,2.3rem)}
+.vent-lede{margin-top:14px;color:rgba(244,239,230,.82);max-width:62ch}
+.v-meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 13px;border-radius:999px;border:1px solid rgba(244,239,230,.4);font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,239,230,.8)}
+.v-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.v-card{border:1px solid rgba(244,239,230,.16);border-radius:20px;padding:22px;background:rgba(244,239,230,.03);transition:transform .35s,border-color .35s}
+.v-card:hover{transform:translateY(-4px);border-color:var(--accent-2)}
+.v-card.wide{grid-column:span 2}
+.v-card .n{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,4vw,3.1rem);letter-spacing:-.04em;color:var(--accent-2);line-height:1}
+.v-card p{margin-top:10px;color:rgba(244,239,230,.8);font-size:.93rem}
+.proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.vent ul{list-style:none;margin-top:16px}
+.vent li{padding:10px 0 10px 22px;position:relative;border-top:1px dashed rgba(244,239,230,.16);color:rgba(244,239,230,.85);font-size:.95rem}
+.vent li::before{content:"";position:absolute;left:0;top:21px;width:12px;height:2px;background:var(--accent-2)}
+.vent li b{color:var(--paper);background:none}
+.v-link{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent-2)}
+.v-link:hover{color:var(--accent-2)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.skill{border:2px solid var(--ink);border-radius:22px;padding:28px;background:var(--paper);transition:box-shadow .3s,transform .3s}
+.skill:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--ink)}
+.skill:nth-child(2):hover{box-shadow:8px 8px 0 var(--accent)}
+.skill:nth-child(3):hover{box-shadow:8px 8px 0 var(--accent-2)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tag{padding:6px 12px;border-radius:999px;background:var(--paper-2);font-size:.86rem;font-weight:500}
+.skill .ev{font-size:.88rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px}
+.edu{background:var(--paper-2)}
+.edu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.edu-item{background:var(--paper);border-radius:22px;padding:30px;border:1px solid var(--line);position:relative;overflow:hidden}
+.edu-item::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;border:16px solid rgba(226,80,43,.12);transition:transform .5s}
+.edu-item:hover::after{transform:scale(1.4)}
+.edu-item .when{font-family:var(--mono);font-size:.75rem;color:var(--accent);letter-spacing:.08em}
+.edu-item h3{margin:8px 0 6px}
+.edu-item .deg{font-weight:600;margin-bottom:14px}
+.edu-item ul{list-style:none}
+.edu-item li{padding:6px 0 6px 20px;position:relative;font-size:.95rem}
+.edu-item li::before{content:"✦";position:absolute;left:0;color:var(--accent);font-size:.75rem;top:9px}
+.edu-item.full{grid-column:1/-1}
+.creds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5vw,70px);margin-top:clamp(56px,8vw,96px)}
+.creds h3{margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.cred{padding:16px 0;border-bottom:1px solid var(--line)}
+.cred .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
+.cred .top span{font-family:var(--mono);font-size:.76rem;color:var(--muted);font-weight:500}
+.cred p{font-size:.93rem;color:var(--ink-2);margin-top:6px}
+
 /* CONTACT */
 .contact{padding:clamp(70px,10vw,130px) 0 60px}
 .big{font-family:var(--display);font-weight:300;font-size:clamp(2.5rem,7.4vw,6rem);line-height:.98;letter-spacing:-.045em;margin-top:18px}
@@ -160,6 +251,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* RESPONSIVE */
 @media (max-width:860px){
+  .cv-head,.job,.creds,.edu-list,.proj-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr}
+  .v-grid{grid-template-columns:1fr 1fr}
+  .sheet .test-head{grid-template-columns:1fr;gap:8px}
   .stage-grid{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;padding-top:28px}
   .hero h1{font-size:clamp(2.6rem,11vw,4.2rem);margin-bottom:14px}
   .orbit{left:0}
@@ -171,16 +266,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .stories{margin-left:0}
 }
 @media (max-width:480px){
+  .v-grid{grid-template-columns:1fr}
+  .v-card.wide{grid-column:auto}
+  .down span{display:none}
   body{font-size:16px}
-  .nav-links a{padding:0 12px}
+  .nav-links a{padding:0 9px;font-size:.86rem;white-space:nowrap}
+  .nav-links{gap:0}
   .btn{width:100%}
   .portrait{max-width:240px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .hero{height:auto}
-  .sheet .test-head,.sheet .story{opacity:1;transform:none}
-  .stage{position:relative;top:0}
+  .sheet .test-head,.sheet .story,.sheet-close{opacity:1;transform:none}
+  html.focus header,html.focus main,html.focus footer{transform:none}
 }
 </style>
 </head>
@@ -192,6 +290,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a class="brand" href="#top">Bhaavan<span>.</span></a>
     <ul class="nav-links">
       <li><a href="#top">The tests</a></li>
+      <li><a href="#resume">Résumé</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -220,9 +319,223 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <a class="placard" href="#airport"><span class="p-no">07</span><span class="p-name">The airport test</span><span class="p-q">Stuck at an airport, would you be glad I was there?</span><span class="p-a">Recovery Company</span></a>
         </div>
       </div>
+      <a class="down" href="#resume"><span>Résumé</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a>
     </div>
   </section>
 
+
+
+  <!-- RESUME VIEW -->
+  <section class="cv-sec" id="resume" aria-labelledby="cv-title">
+    <div class="wrap">
+      <div class="cv-head reveal">
+        <h2 id="cv-title">The résumé, <em>straight.</em></h2>
+        <p>The same work by role and result, for anyone who'd rather read it this way.</p>
+      </div>
+      <div class="jobs">
+        <article class="job">
+          <div class="job-meta">
+            <h3 class="co">PepsiCo</h3>
+            <p class="title">Associate Manager</p>
+            <p class="when">Jun’24 – May’26 · Hyderabad</p>
+          </div>
+          <div>
+            <div class="track">
+              <h4>Revenue Growth Management</h4>
+              <ul>
+                <li>Generated <b>$4M in incremental sales</b> for PepsiCo beverages by applying advanced regression analysis to strategic pricing decisions.</li>
+                <li>Enhanced competitive benchmarking accuracy by <b>36%</b> by validating competitor threat, sharpening KAMs’ pricing strategy.</li>
+                <li>Improved sales-attribution accuracy by <b>20%</b> by grouping own and competitor prices into one variable, strengthening executive pricing decisions.</li>
+                <li>Increased promo ROI by <b>5%</b> by identifying profitable promotion weeks from historical sales and promo patterns.</li>
+                <li>Owned end-to-end stakeholder engagement and delivered price elasticity analysis of <b>180 SKUs</b> across the USA.</li>
+              </ul>
+            </div>
+            <div class="track">
+              <h4>AI Initiatives</h4>
+              <ul>
+                <li>Led AI initiatives and saved <b>160 annual hours</b> by building a Python + AI tool that executes regression models.</li>
+                <li>Restructured pricing insight generation for <b>40 KAMs</b>, moving them from quarterly to monthly strategy.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="job">
+          <div class="job-meta">
+            <h3 class="co">ZS Associates</h3>
+            <p class="title">Associate Consultant – Decision Analytics</p>
+            <p class="when">Nov’20 – May’24 · Pune</p>
+          </div>
+          <div>
+            <div class="track">
+              <h4>Data Analytics &amp; Process Optimization</h4>
+              <ul>
+                <li>Improved promo ROI by <b>1% on $450M</b> of promotional spend by shifting 13% of spend from low-return to high-return channels.</li>
+                <li>Reduced patient drop-off from the drug by <b>2%</b> by restructuring Salesforce-user touchpoints across therapies.</li>
+                <li>Saved <b>$135K annually</b> by building a centralized Power BI dashboard for 6 teams, replacing 9 manual reports.</li>
+                <li>Optimized <b>2,000+ annual hours</b> by automating 60+ business reports across 6 teams with Power BI and VBA.</li>
+              </ul>
+            </div>
+            <div class="track">
+              <h4>Leadership &amp; Program Delivery</h4>
+              <ul>
+                <li>Delivered an <b>error-free deployment</b> by leading User Acceptance Testing for data encryption across 40+ datasets.</li>
+                <li>Earned promotion to Associate Consultant for high client satisfaction; led a <b>team of 6</b> delivering marketing mix projects.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="job">
+          <div class="job-meta">
+            <h3 class="co">P+U Architects</h3>
+            <p class="title">Intern – Junior Architect</p>
+            <p class="when">2019 – 20</p>
+          </div>
+          <div>
+            <div class="track">
+              <ul>
+                <li>Delivered client-centric architectural designs across <b>6 housing projects</b>, shaped around each client’s taste and needs.</li>
+                <li>Collaborated with the founder to realize conceptual designs as client-ready deliverables.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENTURES & PROJECTS -->
+  <section class="cv-sec venture" id="ventures" aria-labelledby="venture-title">
+    <div class="wrap">
+      <div class="cv-head reveal">
+        <h2 id="venture-title">Ventures &amp; projects, <em>built, not just advised.</em></h2>
+        <p>One brand that's live, one company being built, and one prototype of where I think shopping is going.</p>
+      </div>
+
+      <article class="vent reveal">
+        <div class="vent-top">
+          <h3>Recovery Company</h3>
+          <div class="v-meta"><span class="chip">Co-founder</span><span class="chip">Jul’26 – Present</span><span class="chip">Live on Shopify</span></div>
+        </div>
+        <p class="vent-lede">A D2C recovery and wellness brand with 8 sourced SKUs. I run all digital marketing and share the end-to-end P&amp;L.</p>
+        <div class="v-grid">
+          <div class="v-card wide"><div class="n">₹11.5L</div><p>Revenue across 1000+ orders in the first ~6 weeks of launch, scaled through Facebook and Instagram ads.</p></div>
+          <div class="v-card"><div class="n">8x</div><p>Lifetime ROAS across 10 Meta ad creatives, 60% above the 5X industry average.</p></div>
+          <div class="v-card"><div class="n">15x</div><p>ROAS recovering ~25% of lost checkout revenue by re-targeting abandoned-cart audiences.</p></div>
+          <div class="v-card"><div class="n">40→20%</div><p>RTO cut in half against a ~30% industry average, via prepaid incentives and order-confirmation checks.</p></div>
+          <div class="v-card"><div class="n">48hrs</div><p>Delivery time, down from 5 days, by partnering with dark stores.</p></div>
+        </div>
+        <a class="v-link" href="https://www.recoverycompany.in/" target="_blank" rel="noopener noreferrer">Visit Recovery Company →</a>
+      </article>
+
+      <div class="proj-grid">
+        <article class="vent proj reveal">
+          <div class="vent-top">
+            <h3>Founder's Office</h3>
+            <div class="v-meta"><span class="chip">Co-founder</span><span class="chip">Early stage</span></div>
+          </div>
+          <p class="vent-lede">A WhatsApp back office for solo founders who sell on Amazon, co-founded with Ankit Singhal. We shaped the strategy together, and I'm leading the build.</p>
+          <ul>
+            <li><b>Recover money first.</b> It finds what marketplaces owe sellers, shows profit by product and region, and does the follow-up work.</li>
+            <li><b>Then become the record.</b> With access to sales, fees and settlements, it becomes the seller's reconciled books, which makes it hard to replace.</li>
+            <li><b>Next.</b> A pre-seed pitch to VCs; Amazon first, then Flipkart, Meesho and quick commerce.</li>
+          </ul>
+        </article>
+        <article class="vent proj reveal">
+          <div class="vent-top">
+            <h3>Virtual Retail OS</h3>
+            <div class="v-meta"><span class="chip">Solo build</span><span class="chip">Prototype</span></div>
+          </div>
+          <p class="vent-lede">A 3D mall in the browser, where shopping feels like visiting a place rather than scrolling a list. Built solo with AI coding tools.</p>
+          <ul>
+            <li><b>Walk the aisles.</b> Stores, shelves and campaign ads laid out as a market hall you move through.</li>
+            <li><b>Why.</b> I think online shopping will move from phone screens to eyewear, and exploring will matter again.</li>
+          </ul>
+          <a class="v-link" href="https://virtual-retail-os.vercel.app" target="_blank" rel="noopener noreferrer">Open the prototype →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="cv-sec" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="cv-head reveal">
+        <h2 id="skills-title">The <em>toolkit.</em></h2>
+        <p>Grouped by how they’re used, with where each one shows up in the work.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill reveal">
+          <h3>Commercial &amp; Pricing Strategy</h3>
+          <div class="tags"><span class="tag">Pricing Strategy</span><span class="tag">Revenue Growth</span><span class="tag">Competitive Intelligence</span></div>
+          <p class="ev">Revenue Growth Management at PepsiCo: price elasticity, competitor benchmarking and promo planning.</p>
+        </div>
+        <div class="skill reveal">
+          <h3>Data &amp; Analytics</h3>
+          <div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">Data-Driven Decision Making</span></div>
+          <p class="ev">Python + AI regression tool at PepsiCo; centralized Power BI dashboards and report automation at ZS Associates.</p>
+        </div>
+        <div class="skill reveal">
+          <h3>Productivity &amp; Automation</h3>
+          <div class="tags"><span class="tag">Excel</span><span class="tag">PowerPoint</span><span class="tag">VBA</span></div>
+          <p class="ev">VBA alongside Power BI to automate 60+ business reports across 6 teams at ZS Associates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="cv-sec edu" id="education" aria-labelledby="edu-title">
+    <div class="wrap">
+      <div class="cv-head reveal">
+        <h2 id="edu-title">Learning &amp; <em>leading.</em></h2>
+        <p>An architect by training, a strategist by practice, and a captain on the side.</p>
+      </div>
+      <div class="edu-list">
+        <article class="edu-item reveal">
+          <p class="when">2026 – Present · Gurugram</p>
+          <h3>Masters’ Union</h3>
+          <p class="deg">PGP in Technology and Business Management</p>
+          <ul>
+            <li>President, Masters’ Union Consulting Club (1 of 470)</li>
+            <li>Manoj Kohli merit-based scholarship: 25% (5% of the batch)</li>
+            <li>Winner of the cohort-wide Drop-Shipping Challenge to ideate, launch and scale a D2C business</li>
+          </ul>
+        </article>
+        <article class="edu-item reveal">
+          <p class="when">2015 – 2020 · Odisha</p>
+          <h3>National Institute of Technology, Rourkela</h3>
+          <p class="deg">Bachelor of Planning &amp; Architecture · 7.21/10</p>
+          <ul>
+            <li>President, Student Activity Center (1 of 900)</li>
+            <li>Championship-winning captain in 2018-19 and 3-time national champion of Inter-NIT Kabaddi (2016-17, 19)</li>
+            <li>President, Student Activity Center – Technical Society; organized Innovision-2016 with a footfall of 1,300</li>
+          </ul>
+        </article>
+        <article class="edu-item full reveal">
+          <p class="when">2010 – 2015 · Gudivada</p>
+          <h3>Triveni Public School</h3>
+          <p class="deg">Class XII – 95.3% (CBSE) · Class X – 93% (Andhra Pradesh State Board)</p>
+          <ul>
+            <li>Sports Convener (1 of 600); organized a sports fest with 300+ participants</li>
+            <li>Head Boy from 2011-13</li>
+            <li>99th percentile in India in the International Maths Olympiad</li>
+          </ul>
+        </article>
+      </div>
+      <div class="creds">
+        <div class="reveal">
+          <h3>Certifications</h3>
+          <div class="cred"><div class="top">Strategy Consulting Virtual Experience Program, BCG <span>2020</span></div><p>Structured problem-solving: defining the core business problem before analyzing data or building solutions.</p></div>
+          <div class="cred"><div class="top">New Market Initiatives, Yale School of Business <span>2020</span></div><p>Product and service innovation to create value; forward and backward integration to capture it.</p></div>
+        </div>
+        <div class="reveal">
+          <h3>Recognition</h3>
+          <div class="cred"><div class="top">“Acting as Owner” SMILES Award, PepsiCo <span>2026</span></div><p>For excellent stakeholder engagement and project initiatives.</p></div>
+          <div class="cred"><div class="top">Selected to represent ZS-India in Chicago <span>2024</span></div><p>1 of 35+ associate consultants chosen to represent the ZS-India team at the client location.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
@@ -495,16 +808,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ORBIT: the seven placards circle the portrait; scrolling turns the ring right to left */
+  /* ORBIT: the seven placards circle the portrait. At the top of the page, scrolling turns the ring
+     right to left in place, endlessly, without moving the page; the arrow takes you down. */
+  var html=document.documentElement;
   (function(){
-    var hero=document.querySelector('.hero'),stage=document.querySelector('.stage'),orbit=document.querySelector('.orbit');
-    if(!hero||!orbit)return;
+    var stage=document.querySelector('.stage'),orbit=document.querySelector('.orbit'),copy=document.querySelector('.hero-copy');
+    if(!stage||!orbit)return;
     var cards=[].slice.call(orbit.querySelectorAll('.placard')),N=cards.length,TAU=Math.PI*2;
     var offset=Math.PI/N; /* face clear at the start: 01 front-left, 02 front-right */
     var rx=300,ry=50,cy=0,cur=0,target=0,running=false;
+    function textRight(){
+      var r=0;[].forEach.call(copy.children,function(el){var g=document.createRange();g.selectNodeContents(el);r=Math.max(r,g.getBoundingClientRect().right);});
+      return r;
+    }
     function measure(){
       var w=orbit.clientWidth,h=orbit.clientHeight,mobile=innerWidth<=860;
       rx=Math.min(mobile?w*.4:w*.47,mobile?220:380);
+      if(!mobile){ /* keep a clear gap between the name and the nearest card */
+        var ob=orbit.getBoundingClientRect(),cx=ob.left+ob.width/2,cw=cards[0].offsetWidth;
+        var room=cx-textRight()-Math.max(56,innerWidth*.045)-cw*.42;
+        rx=Math.max(150,Math.min(rx,room));
+      }
       ry=rx*.16;
       cy=mobile?h*.13:h*.06;
     }
@@ -518,57 +842,106 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         el.style.zIndex=c>0?11+Math.round(c*8):1+Math.round(k*8);
       }
     }
-    function readScroll(){
-      var span=hero.offsetHeight-stage.offsetHeight;
-      var p=span>0?Math.min(1,Math.max(0,-hero.getBoundingClientRect().top/span)):0;
-      target=p*TAU;
-    }
     function tick(){
       cur+=(target-cur)*.09;
       if(Math.abs(target-cur)<.0004)cur=target;
       layout(cur);
       if(cur!==target)requestAnimationFrame(tick);else running=false;
     }
-    function kick(){readScroll();if(!running){running=true;requestAnimationFrame(tick);}}
-    measure();
-    if(reduce){layout(0);addEventListener('resize',function(){measure();layout(0);});return;}
-    readScroll();cur=target;layout(cur);
-    addEventListener('scroll',kick,{passive:true});
-    addEventListener('resize',function(){measure();kick();layout(cur);});
+    function turn(d){target+=d;if(!running){running=true;requestAnimationFrame(tick);}}
+    function free(){return scrollY<=2&&!html.classList.contains('focus');}
+    measure();layout(0);
+    addEventListener('resize',function(){measure();layout(cur);});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){measure();layout(cur);});
+    if(reduce)return;
+    addEventListener('wheel',function(e){
+      if(!free()||e.ctrlKey)return;
+      var d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+      if(e.deltaMode===1)d*=16;
+      e.preventDefault();turn(d*.0016);
+    },{passive:false});
+    var tx=null,ty=null;
+    stage.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+    stage.addEventListener('touchmove',function(e){
+      if(ty===null||!free())return;
+      var x=e.touches[0].clientX,y=e.touches[0].clientY,dx=tx-x,dy=ty-y;
+      e.preventDefault();turn((Math.abs(dy)>=Math.abs(dx)?dy:dx)*.006);tx=x;ty=y;
+    },{passive:false});
+    stage.addEventListener('touchend',function(){tx=ty=null;},{passive:true});
   })();
 
-  /* SHEET: clicking a card raises that test's write-up from the bottom */
+  /* FOCUS CARD: the clicked placard grows into a centred glass panel; the page blurs and steps back */
   (function(){
     var sheet=document.querySelector('.sheet');if(!sheet)return;
-    var body=sheet.querySelector('.sheet-body'),panels=[].slice.call(sheet.querySelectorAll('.test')),last=null,timer;
+    var body=sheet.querySelector('.sheet-body'),main=document.querySelector('main'),panels=[].slice.call(sheet.querySelectorAll('.test'));
+    var last=null,timer,hidden=null,from=null,box=null;
+    function toRect(rc){return 'translate('+(rc.left-box.left).toFixed(1)+'px,'+(rc.top-box.top).toFixed(1)+'px) scale('+(rc.width/box.width).toFixed(4)+','+(rc.height/box.height).toFixed(4)+')';}
+    function reveal(){if(hidden){hidden.style.visibility='';hidden=null;}}
     function open(id,trigger){
       var panel=document.getElementById(id);if(!panel||panels.indexOf(panel)<0)return false;
-      clearTimeout(timer);
+      clearTimeout(timer);reveal();
+      var card=document.querySelector('.placard[href="#'+id+'"]');
+      from=card?card.getBoundingClientRect():null;
       panels.forEach(function(p){p.hidden=p!==panel;});
       last=trigger||document.activeElement;
-      if(!sheet.open){sheet.showModal();document.documentElement.classList.add('locked');}
-      sheet.classList.remove('up');body.scrollTop=0;
-      void sheet.offsetWidth;
-      requestAnimationFrame(function(){sheet.classList.add('up');});
+      sheet.classList.remove('anim','up');sheet.style.transform='';sheet.style.opacity='';
+      if(!sheet.open){main.style.transformOrigin='50% '+(scrollY+innerHeight/2-main.offsetTop)+'px';sheet.showModal();}
+      html.classList.add('locked');
+      body.scrollTop=0;
+      box=sheet.getBoundingClientRect();
+      if(!reduce){
+        if(from&&from.width){sheet.style.transform=toRect(from);if(card){card.style.visibility='hidden';hidden=card;}}
+        else{sheet.style.transform='translateY(30px)';sheet.style.opacity='0';}
+        void sheet.offsetWidth;
+        sheet.classList.add('anim');
+      }
+      requestAnimationFrame(function(){sheet.style.transform='none';sheet.style.opacity='1';sheet.classList.add('up');html.classList.add('focus');});
       sheet.querySelector('.sheet-close').focus({preventScroll:true});
       history.replaceState(null,'','#'+id);
       return true;
     }
-    function close(){
+    function close(after){
       if(!sheet.open)return;
-      sheet.classList.remove('up');
+      sheet.classList.remove('up');html.classList.remove('focus');
+      if(!reduce){if(from&&from.width&&hidden)sheet.style.transform=toRect(from);else sheet.style.opacity='0';}
       history.replaceState(null,'',location.pathname+location.search);
-      timer=setTimeout(function(){sheet.close();document.documentElement.classList.remove('locked');if(last&&last.focus)last.focus({preventScroll:true});},reduce?0:600);
+      timer=setTimeout(function(){
+        sheet.close();sheet.classList.remove('anim');sheet.style.transform='';sheet.style.opacity='';
+        html.classList.remove('locked');reveal();
+        if(after)after();else if(last&&last.focus)last.focus({preventScroll:true});
+      },reduce?0:680);
     }
     document.addEventListener('click',function(e){
       var a=e.target.closest&&e.target.closest('a[href^="#"]');
       if(a&&!sheet.contains(a)&&open(a.getAttribute('href').slice(1),a))e.preventDefault();
     });
-    sheet.querySelector('.sheet-close').addEventListener('click',close);
+    sheet.querySelector('.sheet-close').addEventListener('click',function(){close();});
     sheet.addEventListener('cancel',function(e){e.preventDefault();close();});
-    sheet.addEventListener('click',function(e){if(e.target===sheet)close();});
-    sheet.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#contact"]');if(a){e.preventDefault();close();setTimeout(function(){document.getElementById('contact').scrollIntoView({behavior:reduce?'auto':'smooth'});},reduce?0:620);}});
+    sheet.addEventListener('click',function(e){
+      if(e.target===sheet){close();return;}
+      var a=e.target.closest&&e.target.closest('a[href^="#"]');
+      if(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t&&!sheet.contains(t)){e.preventDefault();close(function(){t.scrollIntoView({behavior:reduce?'auto':'smooth'});});}}
+    });
     if(location.hash)open(location.hash.slice(1));
+  })();
+
+  /* CARD STACK: each job card sticks once read, and the next one slides over it */
+  (function(){
+    var jobs=[].slice.call(document.querySelectorAll('.job'));if(jobs.length<2)return;
+    function place(){jobs.forEach(function(j,i){j.style.top=Math.min(84+i*16,innerHeight-j.offsetHeight-16)+'px';});stack();}
+    function stack(){
+      if(reduce)return;
+      for(var i=0;i<jobs.length-1;i++){
+        var a=jobs[i].getBoundingClientRect(),b=jobs[i+1].getBoundingClientRect();
+        var p=Math.min(1,Math.max(0,(a.bottom-b.top)/a.height));
+        jobs[i].style.scale=String(1-.05*p);
+      }
+    }
+    var ticking=false;
+    addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;stack();});}},{passive:true});
+    addEventListener('resize',place);
+    if('ResizeObserver' in window){var ro=new ResizeObserver(place);jobs.forEach(function(j){ro.observe(j);});}
+    place();
   })();
 
   if(reduce)return;
