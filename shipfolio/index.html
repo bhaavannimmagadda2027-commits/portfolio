@@ -61,6 +61,14 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(2
 .placard .p-q{font-family:var(--display);font-weight:500;font-size:calc(var(--w) * .1);line-height:1.18;letter-spacing:-.01em}
 .placard .p-a{margin-top:auto;font-size:calc(var(--w) * .062);line-height:1.35;color:var(--ink-2);padding-top:8px;border-top:1px solid rgba(20,22,31,.14)}
 .placard:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.placard::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .35s;
+  background:linear-gradient(160deg,rgba(20,22,31,.5),rgba(20,22,31,.34))}
+.placard .p-no,.placard .p-name,.placard .p-q,.placard .p-a{transition:color .35s,border-color .35s,text-shadow .35s}
+.placard.on-photo::after{opacity:1}
+.placard.on-photo .p-q{color:#fbf8f2;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.placard.on-photo .p-name{color:rgba(251,248,242,.78)}
+.placard.on-photo .p-a{color:rgba(251,248,242,.88);border-top-color:rgba(251,248,242,.28)}
+.placard.on-photo .p-no{color:#ff8a5f}
 .down{position:absolute;left:50%;bottom:clamp(14px,3vh,30px);z-index:30;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
 .down i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:rgba(244,239,230,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .25s,color .25s;animation:nudge 2.2s ease-in-out infinite}
 .down:hover i,.down:focus-visible i{background:var(--ink);color:var(--paper)}
@@ -191,33 +199,40 @@ html.locked{overflow:hidden}
 .track li:hover{padding-left:38px}
 .track li::before{content:"";position:absolute;left:0;top:23px;width:16px;height:2px;background:var(--ink);transition:width .3s,background .3s}
 .track li:hover::before{width:24px;background:var(--accent)}
-.track li b,.vent li b{font-weight:600;background:linear-gradient(transparent 62%,rgba(242,165,65,.4) 62%)}
-.venture{background:var(--ink);color:var(--paper);overflow:hidden;border-top:0}
+.track li b{font-weight:600;background:linear-gradient(transparent 62%,rgba(242,165,65,.4) 62%)}
+.venture{background:var(--ink);color:var(--paper);overflow:clip;border-top:0}
 .venture::before{content:"";position:absolute;inset:auto -15% -30% auto;width:55%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(226,80,43,.4),transparent 65%);pointer-events:none}
 .venture .cv-head h2 em{color:var(--accent-2)}
 .venture .cv-head p{color:rgba(244,239,230,.68)}
-.vent{position:relative;border:1px solid rgba(244,239,230,.18);border-radius:26px;padding:clamp(24px,3.5vw,40px);background:#20232f}
+.vent{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(22px,4vw,56px);align-items:stretch;border:1px solid rgba(244,239,230,.18);border-radius:26px;padding:clamp(24px,3.5vw,44px);background:#20232f}
 .vstack{display:grid}
-.vstack .vent{position:sticky;margin-bottom:28px;box-shadow:0 -18px 40px -22px rgba(0,0,0,.7);transform-origin:50% 0}
+.vstack .vent{position:sticky;min-height:min(560px,calc(100vh - 120px));margin-bottom:28px;box-shadow:0 -18px 40px -22px rgba(0,0,0,.7);transform-origin:50% 0}
 .vstack .vent:last-child{margin-bottom:0}
+.vent-side{display:flex;flex-direction:column;gap:14px;height:100%}
+.vent-side .v-link{margin-top:auto;align-self:flex-start}
+.vent-note{font-size:.88rem;color:rgba(244,239,230,.6);margin-top:auto}
+.v-list,.vent .v-grid{align-self:start}
+.v-list{list-style:none}
+.v-list li{position:relative;padding:11px 0 11px 22px;border-top:1px dashed rgba(244,239,230,.16);color:rgba(244,239,230,.85);font-size:.93rem;line-height:1.55}
+.v-list li:first-child{border-top:0;padding-top:0}
+.v-list li:first-child::before{top:10px}
+.v-list li::before{content:"";position:absolute;left:0;top:21px;width:12px;height:2px;background:var(--accent-2)}
+.v-list li b{color:var(--paper);font-weight:600}
+.v-list li.muted{color:rgba(244,239,230,.55);font-size:.85rem}
+.v-list li.muted::before{background:rgba(244,239,230,.3)}
 .wave{display:block;width:100%;height:clamp(40px,5vw,70px);color:var(--ink);margin-bottom:-1px;background:var(--paper)}
 .wave.flip{transform:scaleY(-1);margin:-1px 0 0;background:var(--paper)}
 .wave + .cv-sec{border-top:0}
-.vent-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 .venture h3{font-size:clamp(1.6rem,3vw,2.3rem)}
-.vent-lede{margin-top:14px;color:rgba(244,239,230,.82);max-width:62ch}
+.vent-lede{color:rgba(244,239,230,.82);max-width:62ch}
 .v-meta{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;min-height:32px;padding:0 13px;border-radius:999px;border:1px solid rgba(244,239,230,.4);font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,239,230,.8)}
-.v-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
-.v-card{border:1px solid rgba(244,239,230,.16);border-radius:20px;padding:22px;background:rgba(244,239,230,.03);transition:transform .35s,border-color .35s}
+.v-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.v-card{border:1px solid rgba(244,239,230,.16);border-radius:18px;padding:18px 20px;background:rgba(244,239,230,.03);transition:transform .35s,border-color .35s}
 .v-card:hover{transform:translateY(-4px);border-color:var(--accent-2)}
 .v-card.wide{grid-column:span 2}
-.v-card .n{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,4vw,3.1rem);letter-spacing:-.04em;color:var(--accent-2);line-height:1}
-.v-card p{margin-top:10px;color:rgba(244,239,230,.8);font-size:.93rem}
-.vent ul{list-style:none;margin-top:16px}
-.vent li{padding:10px 0 10px 22px;position:relative;border-top:1px dashed rgba(244,239,230,.16);color:rgba(244,239,230,.85);font-size:.95rem}
-.vent li::before{content:"";position:absolute;left:0;top:21px;width:12px;height:2px;background:var(--accent-2)}
-.vent li b{color:var(--paper);background:none}
+.v-card .n{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-.04em;color:var(--accent-2);line-height:1}
+.v-card p{margin-top:8px;color:rgba(244,239,230,.8);font-size:.86rem;line-height:1.5}
 .v-link{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent-2)}
 .v-link:hover{color:var(--accent-2)}
 .skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -263,7 +278,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* RESPONSIVE */
 @media (max-width:860px){
-  .cv-head,.job,.creds,.edu-list{grid-template-columns:1fr}
+  .cv-head,.job,.creds,.edu-list,.vent{grid-template-columns:1fr}
+  .vstack .vent{min-height:0}
+  .vent-side .v-link,.vent-note{margin-top:4px}
   .skills-grid{grid-template-columns:1fr}
   .v-grid{grid-template-columns:1fr 1fr}
   .sheet .test-head{grid-template-columns:1fr;gap:8px}
@@ -278,8 +295,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .stories{margin-left:0}
 }
 @media (max-width:480px){
-  .v-grid{grid-template-columns:1fr}
-  .v-card.wide{grid-column:auto}
+  .v-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .v-card{padding:14px}
+  .v-card p{font-size:.8rem}
   .down span{display:none}
   body{font-size:16px}
   .nav-links a{padding:0 9px;font-size:.86rem;white-space:nowrap}
@@ -425,45 +443,50 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
 
       <div class="vstack">
-      <article class="vent">
-        <div class="vent-top">
-          <h3>Recovery Company</h3>
-          <div class="v-meta"><span class="chip">Co-founder</span><span class="chip">Jul’26 – Present</span><span class="chip">Live on Shopify</span></div>
-        </div>
-        <p class="vent-lede">A D2C recovery and wellness brand with 8 sourced SKUs. I run all digital marketing and share the end-to-end P&amp;L.</p>
-        <div class="v-grid">
-          <div class="v-card wide"><div class="n">₹11.5L</div><p>Revenue across 1000+ orders in the first ~6 weeks of launch, scaled through Facebook and Instagram ads.</p></div>
-          <div class="v-card"><div class="n">8x</div><p>Lifetime ROAS across 10 Meta ad creatives, 60% above the 5X industry average.</p></div>
-          <div class="v-card"><div class="n">15x</div><p>ROAS recovering ~25% of lost checkout revenue by re-targeting abandoned-cart audiences.</p></div>
-          <div class="v-card"><div class="n">40→20%</div><p>RTO cut in half against a ~30% industry average, via prepaid incentives and order-confirmation checks.</p></div>
-          <div class="v-card"><div class="n">48hrs</div><p>Delivery time, down from 5 days, by partnering with dark stores.</p></div>
-        </div>
-        <a class="v-link" href="https://www.recoverycompany.in/" target="_blank" rel="noopener noreferrer">Visit Recovery Company →</a>
-      </article>
-
         <article class="vent">
-          <div class="vent-top">
-            <h3>Lightning, by Founder's Office</h3>
-            <div class="v-meta"><span class="chip">Co-founder</span><span class="chip">Early stage</span></div>
+          <div class="vent-side">
+            <div class="v-meta"><span class="chip">Co-founder</span><span class="chip">Jul’26 – Present</span><span class="chip">Live on Shopify</span></div>
+            <h3>Recovery Company</h3>
+            <p class="vent-lede">A D2C recovery and wellness brand with 8 sourced SKUs. I run all digital marketing and share the end-to-end P&amp;L.</p>
+            <a class="v-link" href="https://www.recoverycompany.in/" target="_blank" rel="noopener noreferrer">Visit Recovery Company →</a>
           </div>
-          <p class="vent-lede">Lightning is a WhatsApp back office for solo founders who sell on Amazon, from Founder's Office, which I co-founded with Ankit Singhal. We shaped the strategy together, and I'm leading the build.</p>
-          <ul>
-            <li><b>Recover money first.</b> It finds what marketplaces owe sellers, shows profit by product and region, and does the follow-up work.</li>
-            <li><b>Then become the record.</b> With access to sales, fees and settlements, it becomes the seller's reconciled books, which makes it hard to replace.</li>
-            <li><b>Next.</b> A pre-seed pitch to VCs; Amazon first, then Flipkart, Meesho and quick commerce.</li>
+          <div class="v-grid">
+            <div class="v-card wide"><div class="n">₹11.5L</div><p>Revenue across 1000+ orders in the first ~6 weeks of launch, scaled through Facebook and Instagram ads.</p></div>
+            <div class="v-card"><div class="n">8x</div><p>Lifetime ROAS across 10 Meta ad creatives, 60% above the 5X industry average.</p></div>
+            <div class="v-card"><div class="n">15x</div><p>ROAS recovering ~25% of lost checkout revenue by re-targeting abandoned-cart audiences.</p></div>
+            <div class="v-card"><div class="n">40→20%</div><p>RTO cut in half against a ~30% industry average, via prepaid incentives and order checks.</p></div>
+            <div class="v-card"><div class="n">48hrs</div><p>Delivery time, down from 5 days, by partnering with dark stores.</p></div>
+          </div>
+        </article>
+        <article class="vent">
+          <div class="vent-side">
+            <div class="v-meta"><span class="chip">Solo build</span><span class="chip">Prototype</span></div>
+            <h3>Virtual Retail OS</h3>
+            <p class="vent-lede">A 3D mall you explore on your phone, where shopping feels like visiting a place rather than scrolling a list. I built it on my own with AI coding tools.</p>
+            <a class="v-link" href="https://virtual-retail-os.vercel.app" target="_blank" rel="noopener noreferrer">Try the prototype →</a>
+          </div>
+          <ul class="v-list">
+            <li><b>Explore or go quick.</b> Drive a cart through the mall, step into stores and browse their aisles. Or jump straight to the shelf you need, by voice in supported browsers.</li>
+            <li><b>One cart, one bill.</b> Products from different stores go into the same cart.</li>
+            <li><b>Built for discovery.</b> Accessories, simulated shopping with friends, ads that don't interrupt you, and rewards across one business group.</li>
+            <li><b>Why.</b> I think online shopping will move from phone screens to eyewear, and that looking around is part of what makes shopping worthwhile.</li>
+            <li class="muted">Working prototype. Products, friends, rewards and orders are simulated, and no payments are taken.</li>
           </ul>
         </article>
         <article class="vent">
-          <div class="vent-top">
-            <h3>Virtual Retail OS</h3>
-            <div class="v-meta"><span class="chip">Solo build</span><span class="chip">Prototype</span></div>
+          <div class="vent-side">
+            <div class="v-meta"><span class="chip">Co-founder</span><span class="chip">Early stage</span></div>
+            <h3>Lightning</h3>
+            <p class="vent-lede">A founder's office for solo founders who sell on Amazon in India, run over WhatsApp. From Founder's Office, which I co-founded with Ankit Singhal. We shaped the strategy together, and I'm leading the build.</p>
+            <p class="vent-note">Next: a pre-seed pitch to VCs for a grant. Amazon first, then Flipkart, Meesho and quick commerce.</p>
           </div>
-          <p class="vent-lede">A 3D mall in the browser, where shopping feels like visiting a place rather than scrolling a list. Built solo with AI coding tools.</p>
-          <ul>
-            <li><b>Walk the aisles.</b> Stores, shelves and campaign ads laid out as a market hall you move through.</li>
-            <li><b>Why.</b> I think online shopping will move from phone screens to eyewear, and exploring will matter again.</li>
+          <ul class="v-list">
+            <li><b>The problem.</b> A one- or two-person brand runs on 15 to 25 tools, and the founder moves data between them by hand. Money leaks in the gaps: lost inventory, wrong fees, unreimbursed returns. Claims are manual, so most small sellers skip them.</li>
+            <li><b>Recover money owed.</b> Lightning will find what marketplaces owe and ask for one tap to file the claims.</li>
+            <li><b>Show the real business.</b> Profit by product, channel and region; ads judged on profit, not ROAS; fee changes flagged; GST and books kept ready for the CA.</li>
+            <li><b>Make honest calls.</b> Such as stopping a product that has lost money for weeks, and how much cash that frees.</li>
+            <li><b>Hard to replace.</b> It's paid on outcomes, a share of what it recovers. Recovery gives it access to sales, fees and settlements, so it becomes the seller's reconciled books, then learns from patterns across many sellers.</li>
           </ul>
-          <a class="v-link" href="https://virtual-retail-os.vercel.app" target="_blank" rel="noopener noreferrer">Try the prototype →</a>
         </article>
       </div>
     </div>
@@ -851,6 +874,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     if(!stage||!orbit)return;
     var cards=[].slice.call(orbit.querySelectorAll('.placard')),N=cards.length,TAU=Math.PI*2;
     var offset=Math.PI/N; /* face clear at the start: 01 front-left, 02 front-right */
+    var portrait=orbit.querySelector('.portrait'),pw=300;
     var rx=300,ry=50,cy=0,cur=0,target=0,running=false;
     function textRight(){
       var r=0;[].forEach.call(copy.children,function(el){var g=document.createRange();g.selectNodeContents(el);r=Math.max(r,g.getBoundingClientRect().right);});
@@ -865,6 +889,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         rx=Math.max(150,Math.min(rx,room));
       }
       ry=rx*.16;
+      pw=portrait.offsetWidth;
       cy=mobile?h*.13:h*.06;
     }
     function layout(rot){
@@ -875,6 +900,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) perspective(900px) rotateY('+(-s*32).toFixed(1)+'deg) scale('+sc.toFixed(3)+')';
         el.style.opacity=(.42+.58*k).toFixed(3);
         el.style.zIndex=c>0?11+Math.round(c*8):1+Math.round(k*8);
+        var hw=el.offsetWidth*sc/2,ov=Math.max(0,Math.min(x+hw,pw/2)-Math.max(x-hw,-pw/2))/(2*hw);
+        el.classList.toggle('on-photo',c>0&&ov>.5);
       }
     }
     function tick(){
