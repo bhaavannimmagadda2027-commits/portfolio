@@ -33,10 +33,34 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(2
 .nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;font-size:.92rem;font-weight:500;transition:background .25s,color .25s}
 .nav-links a:hover,.nav-links a:focus-visible{background:var(--ink);color:var(--paper)}
 
-/* HERO */
-.hero{position:relative;padding:clamp(48px,8vw,104px) 0 clamp(56px,8vw,100px);overflow:hidden}
-.hero::after{content:"";position:absolute;right:-12%;top:-25%;width:60%;aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle at 40% 40%,rgba(242,165,65,.5),rgba(226,80,43,.22) 45%,transparent 70%);filter:blur(10px);z-index:0}
+/* HERO: pinned stage, the tests orbit the portrait as you scroll */
+.hero{position:relative;height:300vh}
+.stage{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);overflow:hidden}
+.stage::after{content:"";position:absolute;right:-8%;top:-30%;width:62%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,rgba(242,165,65,.55),rgba(226,80,43,.24) 45%,transparent 70%);filter:blur(10px);z-index:0;pointer-events:none}
+.stage-grid{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:center;gap:clamp(16px,3vw,40px)}
+.hero-copy{position:relative;z-index:20;pointer-events:none}
+.hero h1{font-size:clamp(3rem,7.2vw,6.4rem);margin:0 0 26px}
+.hero h1 em{display:block}
+.hero .creds-line{margin-top:0;font-size:clamp(.8rem,1vw,.9rem);max-width:40ch;color:var(--ink-2)}
+.orbit{position:relative;height:100%;min-height:0;left:clamp(0px,5.5vw,96px)}
+.orbit .portrait{position:absolute;inset:0;margin:auto;height:max-content;width:clamp(220px,25vw,360px);max-width:none;z-index:10;justify-self:auto}
+.placard{--w:clamp(122px,11.5vw,172px);position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:1/1.618;margin:calc(var(--w) * -.809) 0 0 calc(var(--w) * -.5);
+  display:flex;flex-direction:column;gap:8px;padding:calc(var(--w) * .1);text-decoration:none;color:var(--ink);
+  border-radius:calc(var(--w) * .16);
+  background:linear-gradient(155deg,rgba(255,255,255,.55),rgba(255,255,255,.16) 48%,rgba(255,255,255,.3));
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -10px 24px rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.12),0 18px 40px -18px rgba(20,22,31,.35),0 2px 6px rgba(20,22,31,.08);
+  -webkit-backdrop-filter:blur(14px) saturate(170%) brightness(1.04);backdrop-filter:blur(14px) saturate(170%) brightness(1.04);
+  will-change:transform,opacity;overflow:hidden;isolation:isolate}
+@supports (corner-shape:squircle){.placard{corner-shape:squircle;border-radius:calc(var(--w) * .26)}}
+.placard::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(120% 60% at 20% 0%,rgba(255,255,255,.65),transparent 55%),radial-gradient(80% 40% at 90% 100%,rgba(242,165,65,.18),transparent 70%)}
+.placard .p-no{font-family:var(--display);font-weight:700;font-size:calc(var(--w) * .24);line-height:.9;letter-spacing:-.05em;color:var(--accent)}
+.placard .p-name{font-family:var(--mono);font-size:calc(var(--w) * .056);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.placard .p-q{font-family:var(--display);font-weight:500;font-size:calc(var(--w) * .1);line-height:1.18;letter-spacing:-.01em}
+.placard .p-a{margin-top:auto;font-size:calc(var(--w) * .062);line-height:1.35;color:var(--ink-2);padding-top:8px;border-top:1px solid rgba(20,22,31,.14)}
+.placard:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.4fr .85fr;gap:clamp(32px,5vw,72px);align-items:center}
 .eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:10px}
 .eyebrow::before{content:"";width:34px;height:2px;background:var(--accent)}
@@ -124,6 +148,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* RESPONSIVE */
 @media (max-width:860px){
+  .stage-grid{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;padding-top:28px}
+  .hero h1{font-size:clamp(2.6rem,11vw,4.2rem);margin-bottom:14px}
+  .orbit{left:0}
+  .orbit .portrait{width:clamp(160px,44vw,240px)}
+  .placard{--w:clamp(104px,28vw,140px)}
   .hero-grid{grid-template-columns:1fr}
   .portrait{justify-self:start;max-width:300px;order:-1;margin-left:8px}
   .test-head{grid-template-columns:1fr}
@@ -137,6 +166,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero{height:auto}
+  .stage{position:relative;top:0}
 }
 </style>
 </head>
@@ -155,23 +186,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <main id="top">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow fade">Bhaavan Nimmagadda</span>
-        <h1 id="hero-title" class="fade d1">Seven tests. <em>Judge me by the work.</em></h1>
-        <p class="lede fade d2">People use simple questions to size each other up. I chose or adapted <b>seven</b> and answered each with something I've done.</p>
-        <p class="lede fade d2">They're rules of thumb, not formal assessments, so I won't tell you I passed. Here's the evidence. You decide.</p>
-        <p class="creds-line fade d3">5+ years in consulting and analytics at ZS and PepsiCo · Co-founder, Recovery Company · President, Masters' Union Consulting Club</p>
-        <div class="cta fade d3">
-          <a class="btn solid" href="#tests">See the tests</a>
-          <a class="btn ghost" href="#contact">Get in touch</a>
+    <div class="stage">
+      <div class="wrap stage-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="fade d1">Bhaavan <em>Nimmagadda</em></h1>
+          <p class="creds-line fade d3">5+ years in consulting and analytics at ZS and PepsiCo · Co-founder, Recovery Company · President, Masters' Union Consulting Club</p>
+        </div>
+        <div class="orbit" aria-label="The seven tests">
+          <figure class="portrait fade d4">
+            <div class="frame">
+              <img src="assets/headshot.jpg" alt="Portrait of Bhaavan Nimmagadda" width="380" height="475">
+            </div>
+          </figure>
+          <a class="placard" href="#client"><span class="p-no">01</span><span class="p-name">The client test</span><span class="p-q">Would you put me in front of your client?</span><span class="p-a">ZS · PepsiCo · Triveni</span></a>
+          <a class="placard" href="#raise-the-bar"><span class="p-no">02</span><span class="p-name">Raise the bar</span><span class="p-q">Would I make the team around me more effective?</span><span class="p-a">ZS · PepsiCo</span></a>
+          <a class="placard" href="#learning"><span class="p-no">03</span><span class="p-name">The learning test</span><span class="p-q">Can I learn something new and build on it?</span><span class="p-a">Restaurant Growth Planner</span></a>
+          <a class="placard" href="#animal"><span class="p-no">04</span><span class="p-name">The animal test</span><span class="p-q">Do I take the work further than I need to?</span><span class="p-a">Shiprocket · Founder's Office</span></a>
+          <a class="placard" href="#sunday"><span class="p-no">05</span><span class="p-name">The Sunday test</span><span class="p-q">Would you come in on a Sunday because I was there?</span><span class="p-a">TBM Stories</span></a>
+          <a class="placard" href="#contrarian"><span class="p-no">06</span><span class="p-name">The contrarian test</span><span class="p-q">What do I believe that few people agree with?</span><span class="p-a">Virtual Retail OS</span></a>
+          <a class="placard" href="#airport"><span class="p-no">07</span><span class="p-name">The airport test</span><span class="p-q">Stuck at an airport, would you be glad I was there?</span><span class="p-a">Recovery Company</span></a>
         </div>
       </div>
-      <figure class="portrait fade d4">
-        <div class="frame">
-          <img src="assets/headshot.jpg" alt="Portrait of Bhaavan Nimmagadda" width="380" height="475">
-        </div>
-      </figure>
     </div>
   </section>
 
@@ -453,6 +488,49 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);progress();
 
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ORBIT: the seven placards circle the portrait; scrolling turns the ring left to right */
+  (function(){
+    var hero=document.querySelector('.hero'),stage=document.querySelector('.stage'),orbit=document.querySelector('.orbit');
+    if(!hero||!orbit)return;
+    var cards=[].slice.call(orbit.querySelectorAll('.placard')),N=cards.length,TAU=Math.PI*2;
+    var offset=Math.PI/N; /* start with the face clear: two cards flank the front */
+    var rx=300,ry=50,cy=0,cur=0,target=0,running=false;
+    function measure(){
+      var w=orbit.clientWidth,h=orbit.clientHeight,mobile=innerWidth<=860;
+      rx=Math.min(mobile?w*.4:w*.47,mobile?220:380);
+      ry=rx*.16;
+      cy=mobile?h*.13:h*.06;
+    }
+    function layout(rot){
+      for(var i=0;i<N;i++){
+        var t=i*TAU/N+offset+rot,s=Math.sin(t),c=Math.cos(t),k=(c+1)/2;
+        var x=s*rx,y=cy+c*ry,sc=.68+.32*k;
+        var el=cards[i];
+        el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) perspective(900px) rotateY('+(-s*32).toFixed(1)+'deg) scale('+sc.toFixed(3)+')';
+        el.style.opacity=(.42+.58*k).toFixed(3);
+        el.style.zIndex=c>0?11+Math.round(c*8):1+Math.round(k*8);
+      }
+    }
+    function readScroll(){
+      var span=hero.offsetHeight-stage.offsetHeight;
+      var p=span>0?Math.min(1,Math.max(0,-hero.getBoundingClientRect().top/span)):0;
+      target=p*TAU;
+    }
+    function tick(){
+      cur+=(target-cur)*.09;
+      if(Math.abs(target-cur)<.0004)cur=target;
+      layout(cur);
+      if(cur!==target)requestAnimationFrame(tick);else running=false;
+    }
+    function kick(){readScroll();if(!running){running=true;requestAnimationFrame(tick);}}
+    measure();
+    if(reduce){layout(0);addEventListener('resize',function(){measure();layout(0);});return;}
+    readScroll();cur=target;layout(cur);
+    addEventListener('scroll',kick,{passive:true});
+    addEventListener('resize',function(){measure();kick();layout(cur);});
+  })();
+
   if(reduce)return;
   /* SplitText (React Bits style) on the hero headline */
   var h1=document.querySelector('.hero h1');if(!h1)return;
