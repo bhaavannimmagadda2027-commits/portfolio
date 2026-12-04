@@ -88,16 +88,28 @@ h1 em{font-style:italic;font-weight:400;color:var(--accent)}
   .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
 }
 
-/* INDEX OF TESTS */
-.index{background:var(--ink);color:var(--paper);padding:clamp(56px,8vw,96px) 0}
-.index h2{font-family:var(--display);font-weight:500;font-size:clamp(2rem,4.6vw,3.4rem);letter-spacing:-.03em;line-height:1.05;margin-bottom:clamp(28px,4vw,44px)}
-.index h2 em{color:var(--accent-2);font-weight:300}
-.t-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;list-style:none}
-.t-grid a{display:flex;flex-direction:column;gap:10px;height:100%;min-height:150px;padding:22px;border:1px solid rgba(244,239,230,.2);border-radius:20px;text-decoration:none;background:rgba(244,239,230,.03);transition:transform .3s,border-color .3s,background .3s}
-.t-grid a:hover,.t-grid a:focus-visible{transform:translateY(-4px);border-color:var(--accent-2);background:rgba(244,239,230,.07)}
-.t-grid .num{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)}
-.t-grid .q{font-family:var(--display);font-size:1.22rem;line-height:1.25}
-.t-grid .ans{margin-top:auto;font-size:.84rem;color:rgba(244,239,230,.66)}
+/* SLIDE-UP SHEET: a test's write-up rises from the bottom when its card is clicked */
+.sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:min(1120px,100%);max-width:100%;height:min(90vh,100%);height:min(90svh,100%);max-height:none;
+  padding:0;border:0;border-radius:28px 28px 0 0;background:var(--paper);color:var(--ink);overflow:hidden;
+  box-shadow:0 -24px 60px -20px rgba(20,22,31,.35);transform:translateY(100%);transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.sheet[open]{display:flex;flex-direction:column}
+.sheet.up{transform:none}
+.sheet::backdrop{background:rgba(20,22,31,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background .5s,backdrop-filter .5s}
+.sheet.up::backdrop{background:rgba(20,22,31,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sheet-bar{position:relative;flex:none;height:52px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.sheet-grip{width:44px;height:5px;border-radius:99px;background:rgba(20,22,31,.2)}
+.sheet-close{position:absolute;right:14px;top:4px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;transition:background .25s,color .25s}
+.sheet-close:hover,.sheet-close:focus-visible{background:var(--ink);color:var(--paper)}
+.sheet-body{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.sheet .test{padding:clamp(28px,5vw,56px) 0 clamp(48px,7vw,80px);border-top:0;background:transparent}
+.sheet .test-head,.sheet .story{opacity:0;transform:translateY(40px)}
+.sheet.up .test-head,.sheet.up .story{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.sheet.up .test-head{animation-delay:.18s}
+.sheet.up .story:nth-child(1){animation-delay:.3s}
+.sheet.up .story:nth-child(2){animation-delay:.42s}
+.sheet.up .story:nth-child(3){animation-delay:.54s}
+.sheet.up .story:nth-child(n+4){animation-delay:.66s}
+html.locked{overflow:hidden}
 
 /* TEST SECTIONS */
 .test{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--line)}
@@ -167,6 +179,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .hero{height:auto}
+  .sheet .test-head,.sheet .story{opacity:1;transform:none}
   .stage{position:relative;top:0}
 }
 </style>
@@ -178,7 +191,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="#top">Bhaavan<span>.</span></a>
     <ul class="nav-links">
-      <li><a href="#tests">The tests</a></li>
+      <li><a href="#top">The tests</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -210,25 +223,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </section>
 
-  <section class="index" id="tests" aria-labelledby="tests-title">
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
-      <h2 id="tests-title">The seven tests, <em>and what answers them.</em></h2>
-      <ol class="t-grid">
-        <li><a href="#client"><span class="num">01 · The client test</span><span class="q">Would you put me in front of your client?</span><span class="ans">ZS · PepsiCo · Triveni</span></a></li>
-        <li><a href="#raise-the-bar"><span class="num">02 · Raise the bar</span><span class="q">Would I make the team around me more effective?</span><span class="ans">ZS · PepsiCo</span></a></li>
-        <li><a href="#learning"><span class="num">03 · The learning test</span><span class="q">Can I learn something new and build on what I already know?</span><span class="ans">Restaurant Growth Planner</span></a></li>
-        <li><a href="#animal"><span class="num">04 · The animal test</span><span class="q">Do I take the work further than I need to?</span><span class="ans">Shiprocket · Founder's Office</span></a></li>
-        <li><a href="#sunday"><span class="num">05 · The Sunday test</span><span class="q">Would you come in on a Sunday because I was there?</span><span class="ans">TBM Stories</span></a></li>
-        <li><a href="#contrarian"><span class="num">06 · The contrarian test</span><span class="q">What do I believe that few people agree with?</span><span class="ans">Virtual Retail OS</span></a></li>
-        <li><a href="#airport"><span class="num">07 · The airport test</span><span class="q">If we were stuck at an airport, would you be glad I was there?</span><span class="ans">Recovery Company</span></a></li>
-      </ol>
+      <span class="eyebrow">Your turn</span>
+      <h2 id="contact-title" class="big reveal">You've seen the work. <em>What's your test?</em></h2>
+      <p>Ask me the question you use to judge people. I'll answer it with something I've done.</p>
+      <div class="cta">
+        <a class="btn solid" href="mailto:bhaavan.nimmagadda2027@mastersunion.org">Email me</a>
+        <a class="btn ghost" href="http://www.linkedin.com/in/bhaavan-nimmagadda" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/bhaavannimmagadda2027-commits" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
     </div>
   </section>
+</main>
 
+<dialog class="sheet" aria-label="Test details">
+  <div class="sheet-bar"><span class="sheet-grip" aria-hidden="true"></span><button class="sheet-close" type="button" aria-label="Close">&times;</button></div>
+  <div class="sheet-body">
   <!-- 1. CLIENT -->
-  <section class="test" id="client" aria-labelledby="t1">
+  <section class="test" id="client" hidden aria-labelledby="t1">
     <div class="wrap">
-      <div class="test-head reveal">
+      <div class="test-head">
         <div class="test-no" aria-hidden="true">01</div>
         <div>
           <p class="test-name">The client test</p>
@@ -238,20 +254,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </div>
       </div>
       <div class="stories">
-        <article class="story reveal">
+        <article class="story">
           <h3>ZS: look beyond the request</h3>
           <p>A client wanted patients to keep using its support app for longer. I compared app use across its three patient-service areas to see where it was strongest and weakest.</p>
           <p>I recommended moving sales-force support from women's health to oncology. After the change, the team called patients to hear what worked and what didn't, and to explain the app's features.</p>
           <p class="result">App use rose by <b>4%</b>, and patient drop-off from the drug fell by <b>2%</b>.</p>
           <p class="note">I was promoted to Associate Consultant for high client satisfaction and led a team of six on marketing mix projects. In 2024, I was 1 of 35+ associate consultants selected to represent the ZS India team at the client's location in Chicago.</p>
         </article>
-        <article class="story reveal">
+        <article class="story">
           <h3>PepsiCo: give account managers insights more often</h3>
           <p>I restructured how we produced pricing insights for 40 key account managers, our internal stakeholders. They could then plan monthly instead of quarterly.</p>
           <p class="result">From <b>quarterly</b> to <b>monthly</b> pricing strategy for 40 account managers.</p>
           <p class="note">I owned end-to-end stakeholder engagement and delivered price elasticity analysis for 180 SKUs across the USA. Pricing decisions built on this analysis generated $4M in incremental sales. I received PepsiCo's "Acting as Owner" SMILES award for stakeholder engagement and project initiatives.</p>
         </article>
-        <article class="story reveal">
+        <article class="story">
           <h3>Triveni Public School: listen before advising</h3>
           <p class="role">Head of Career Services</p>
           <p>Triveni is my family's school. I started this work while studying at NIT Rourkela, when my father began referring parents who wanted guidance to me. It has been about eight years now.</p>
@@ -263,9 +279,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </section>
 
   <!-- 2. RAISE THE BAR -->
-  <section class="test" id="raise-the-bar" aria-labelledby="t2">
+  <section class="test" id="raise-the-bar" hidden aria-labelledby="t2">
     <div class="wrap">
-      <div class="test-head reveal">
+      <div class="test-head">
         <div class="test-no" aria-hidden="true">02</div>
         <div>
           <p class="test-name">The raise-the-bar test</p>
@@ -274,7 +290,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </div>
       </div>
       <div class="stories">
-        <article class="story reveal">
+        <article class="story">
           <h3>ZS: save time across six teams</h3>
           <p>At ZS, I replaced manual reporting with tools that whole teams could use.</p>
           <ul>
@@ -283,7 +299,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           </ul>
           <p class="result"><b>2,000+</b> hours and <b>$135K</b> saved every year, across six teams, not just one.</p>
         </article>
-        <article class="story reveal">
+        <article class="story">
           <h3>PepsiCo: fix a problem nobody asked me to fix</h3>
           <p>Our pricing models covered seven drinks categories. Each had to be started by hand, so progress depended on someone being there to start the next one.</p>
           <p>Nobody had asked for a fix. I built a Python and AI tool that runs the models in sequence, starting each one when the last finishes.</p>
@@ -294,9 +310,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </section>
 
   <!-- 3. LEARNING -->
-  <section class="test" id="learning" aria-labelledby="t3">
+  <section class="test" id="learning" hidden aria-labelledby="t3">
     <div class="wrap">
-      <div class="test-head reveal">
+      <div class="test-head">
         <div class="test-no" aria-hidden="true">03</div>
         <div>
           <p class="test-name">The learning test</p>
@@ -305,7 +321,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </div>
       </div>
       <div class="stories">
-        <article class="story reveal">
+        <article class="story">
           <h3>Restaurant Growth Planner</h3>
           <p>I was already comfortable using AI and building automation tools. My MBA showed me a different use for AI: building a product around a business problem.</p>
           <p>So I built Growth Planner with AI coding tools. It helps restaurant owners price and promote their dishes to suit their goal: growing dine-in, Talabat or both. It brings together my <b>past experience with regression modelling</b> and <b>what I'm learning about AI in business</b>.</p>
@@ -319,9 +335,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </section>
 
   <!-- 4. ANIMAL -->
-  <section class="test" id="animal" aria-labelledby="t4">
+  <section class="test" id="animal" hidden aria-labelledby="t4">
     <div class="wrap">
-      <div class="test-head reveal">
+      <div class="test-head">
         <div class="test-no" aria-hidden="true">04</div>
         <div>
           <p class="test-name">The animal test</p>
@@ -330,7 +346,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </div>
       </div>
       <div class="stories">
-        <article class="story reveal">
+        <article class="story">
           <h3>Shiprocket: a strategy built from the filings up</h3>
           <p>For a Masters' Union strategy project, our six-person group had to recommend Shiprocket's next move. I led the research and the strategy.</p>
           <ul>
@@ -343,7 +359,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <p class="result">Our group won the presentation competition for <b>best idea</b> and <b>best strategy</b> with this plan.</p>
           <p class="note">Group 1: Mokssh Jaiin, Siddharth Srivastava, Khyati Chaturvedi, Sumit Singh, Shirin Kaul and Bhaavan Nimmagadda. Student project, not commissioned or adopted by Shiprocket.</p>
         </article>
-        <article class="story reveal">
+        <article class="story">
           <h3>Founder's Office: a back office for marketplace sellers <span class="pill">Early stage</span></h3>
           <p class="role">Co-founder · leading the build</p>
           <p>Ankit Singhal and I co-founded Founder's Office for solo founders who sell online in India, starting with Amazon. We shaped the strategy together, and I'm leading the build. These founders run their business across many separate tools. Many don't know their real profit on each product, or when a marketplace owes them money.</p>
@@ -359,9 +375,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </section>
 
   <!-- 5. SUNDAY -->
-  <section class="test" id="sunday" aria-labelledby="t5">
+  <section class="test" id="sunday" hidden aria-labelledby="t5">
     <div class="wrap">
-      <div class="test-head reveal">
+      <div class="test-head">
         <div class="test-no" aria-hidden="true">05</div>
         <div>
           <p class="test-name">The Sunday test</p>
@@ -371,7 +387,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </div>
       </div>
       <div class="stories">
-        <article class="story reveal">
+        <article class="story">
           <h3>TBM Stories: The Builders' Mindset</h3>
           <p>Ankit Singhal and I created TBM Stories to learn from founders and young builders. We ask about their experiences and how those lessons could help us build our own ideas.</p>
           <p>We've recorded conversations, but haven't released any yet. They're planned as a podcast on YouTube.</p>
@@ -382,9 +398,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </section>
 
   <!-- 6. CONTRARIAN -->
-  <section class="test" id="contrarian" aria-labelledby="t6">
+  <section class="test" id="contrarian" hidden aria-labelledby="t6">
     <div class="wrap">
-      <div class="test-head reveal">
+      <div class="test-head">
         <div class="test-no" aria-hidden="true">06</div>
         <div>
           <p class="test-name">The contrarian test</p>
@@ -393,13 +409,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </div>
       </div>
       <div class="stories">
-        <article class="story reveal">
+        <article class="story">
           <p>Most people think the best online shopping gets you to a product as quickly as possible.</p>
           <p class="belief">I think that sometimes, <em>looking around is part of what makes shopping worthwhile.</em></p>
           <p>I believe online shopping will soon move from phone screens to eyewear. When it does, we'll shop in one of two ways: <b>explore, or say exactly what we need and have it delivered.</b></p>
           <p>I want to help people get ready for that shift. I'd start where exploring adds the most: accessories, and shopping people do together, such as for weddings and trips.</p>
         </article>
-        <article class="story reveal">
+        <article class="story">
           <h3>Why a 3D mall?</h3>
           <ol>
             <li><b>Discovery feels natural again.</b> On phones, apps often suggest products based on what we've bought and what they predict we'll buy next. A mall lets us look around and come across things ourselves. If we already know what we need, a guide can take us to the exact shelf. Once we're there, brands compete to be our choice for that product instead of trying to steer us to a different category.</li>
@@ -408,7 +424,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           </ol>
           <p><b>How it would stay natural:</b> brands could pay for better spots, on the shelf or around the mall, but every paid spot would be clearly labelled. Shoppers could always tell what a brand paid for from what they found themselves. This is planned, not built.</p>
         </article>
-        <article class="story reveal">
+        <article class="story">
           <h3>Virtual Retail OS: shopping as a place <span class="pill">Prototype</span></h3>
           <p>I'm building a 3D mall you explore on your phone. You drive a cart through the mall, step inside selected stores and browse their aisles. Products from different stores go into one cart, with one bill.</p>
           <p>You choose how to shop:</p>
@@ -425,9 +441,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </section>
 
   <!-- 7. AIRPORT -->
-  <section class="test" id="airport" aria-labelledby="t7">
+  <section class="test" id="airport" hidden aria-labelledby="t7">
     <div class="wrap">
-      <div class="test-head reveal">
+      <div class="test-head">
         <div class="test-no" aria-hidden="true">07</div>
         <div>
           <p class="test-name">The airport test</p>
@@ -437,7 +453,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </div>
       </div>
       <div class="stories">
-        <article class="story reveal">
+        <article class="story">
           <h3>When plans go wrong: Recovery Company</h3>
           <p class="role">Co-founder · digital marketing</p>
           <p>Our online recovery and wellness brand had a problem: too many orders were coming back undelivered. This is known as return to origin, or RTO.</p>
@@ -451,7 +467,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <p class="note">Built with Ankit Singhal, Aarya Gaidhani, Medha Mridul, Sudharshan Rajou, Rudissh Kanna Ganesh and Rishab Advani.</p>
           <a class="link" href="https://www.recoverycompany.in/" target="_blank" rel="noopener noreferrer">Visit Recovery Company →</a>
         </article>
-        <article class="story reveal">
+        <article class="story">
           <h3>When there's nothing to fix</h3>
           <p>Ask me about literature, tennis, wall climbing or cars. If there's a match on, make it tennis, cricket, kabaddi or F1.</p>
           <p>I've also played kabaddi at national level, and I was a champion at the 2018–19 Inter-NIT tournament.</p>
@@ -460,19 +476,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </section>
 
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <span class="eyebrow">Your turn</span>
-      <h2 id="contact-title" class="big reveal">You've seen the work. <em>What's your test?</em></h2>
-      <p>Ask me the question you use to judge people. I'll answer it with something I've done.</p>
-      <div class="cta">
-        <a class="btn solid" href="mailto:bhaavan.nimmagadda2027@mastersunion.org">Email me</a>
-        <a class="btn ghost" href="http://www.linkedin.com/in/bhaavan-nimmagadda" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="btn ghost" href="https://github.com/bhaavannimmagadda2027-commits" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </div>
-  </section>
-</main>
+  </div>
+</dialog>
+
 
 <footer>
   <div class="wrap">
@@ -494,7 +500,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     var hero=document.querySelector('.hero'),stage=document.querySelector('.stage'),orbit=document.querySelector('.orbit');
     if(!hero||!orbit)return;
     var cards=[].slice.call(orbit.querySelectorAll('.placard')),N=cards.length,TAU=Math.PI*2;
-    var offset=Math.PI/N; /* start with the face clear: two cards flank the front */
+    var offset=Math.PI/N; /* face clear at the start: 01 front-right, 02 front-left */
     var rx=300,ry=50,cy=0,cur=0,target=0,running=false;
     function measure(){
       var w=orbit.clientWidth,h=orbit.clientHeight,mobile=innerWidth<=860;
@@ -504,7 +510,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     }
     function layout(rot){
       for(var i=0;i<N;i++){
-        var t=i*TAU/N+offset+rot,s=Math.sin(t),c=Math.cos(t),k=(c+1)/2;
+        var t=-i*TAU/N+offset+rot,s=Math.sin(t),c=Math.cos(t),k=(c+1)/2;
         var x=s*rx,y=cy+c*ry,sc=.68+.32*k;
         var el=cards[i];
         el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) perspective(900px) rotateY('+(-s*32).toFixed(1)+'deg) scale('+sc.toFixed(3)+')';
@@ -529,6 +535,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     readScroll();cur=target;layout(cur);
     addEventListener('scroll',kick,{passive:true});
     addEventListener('resize',function(){measure();kick();layout(cur);});
+  })();
+
+  /* SHEET: clicking a card raises that test's write-up from the bottom */
+  (function(){
+    var sheet=document.querySelector('.sheet');if(!sheet)return;
+    var body=sheet.querySelector('.sheet-body'),panels=[].slice.call(sheet.querySelectorAll('.test')),last=null,timer;
+    function open(id,trigger){
+      var panel=document.getElementById(id);if(!panel||panels.indexOf(panel)<0)return false;
+      clearTimeout(timer);
+      panels.forEach(function(p){p.hidden=p!==panel;});
+      last=trigger||document.activeElement;
+      if(!sheet.open){sheet.showModal();document.documentElement.classList.add('locked');}
+      sheet.classList.remove('up');body.scrollTop=0;
+      void sheet.offsetWidth;
+      requestAnimationFrame(function(){sheet.classList.add('up');});
+      sheet.querySelector('.sheet-close').focus({preventScroll:true});
+      history.replaceState(null,'','#'+id);
+      return true;
+    }
+    function close(){
+      if(!sheet.open)return;
+      sheet.classList.remove('up');
+      history.replaceState(null,'',location.pathname+location.search);
+      timer=setTimeout(function(){sheet.close();document.documentElement.classList.remove('locked');if(last&&last.focus)last.focus({preventScroll:true});},reduce?0:600);
+    }
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[href^="#"]');
+      if(a&&!sheet.contains(a)&&open(a.getAttribute('href').slice(1),a))e.preventDefault();
+    });
+    sheet.querySelector('.sheet-close').addEventListener('click',close);
+    sheet.addEventListener('cancel',function(e){e.preventDefault();close();});
+    sheet.addEventListener('click',function(e){if(e.target===sheet)close();});
+    sheet.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#contact"]');if(a){e.preventDefault();close();setTimeout(function(){document.getElementById('contact').scrollIntoView({behavior:reduce?'auto':'smooth'});},reduce?0:620);}});
+    if(location.hash)open(location.hash.slice(1));
   })();
 
   if(reduce)return;
