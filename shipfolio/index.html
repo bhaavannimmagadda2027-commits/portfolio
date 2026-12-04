@@ -108,20 +108,28 @@ h1 em{font-style:italic;font-weight:400;color:var(--accent)}
 .sheet.up::backdrop{background:rgba(244,239,230,.28)}
 html.focus header,html.focus main,html.focus footer,html.focus .progress{filter:blur(12px) saturate(.85);opacity:.75;transform:scale(.94)}
 header,main,footer{transition:filter .6s cubic-bezier(.2,.8,.2,1),opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
-.sheet-bar{position:relative;z-index:2;flex:none;height:0}
-.sheet-grip{display:none}
-.sheet-close{position:absolute;right:18px;top:16px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(20,22,31,.25);background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;transition:background .25s,color .25s,opacity .3s}
+.sheet-bar{position:relative;z-index:2;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;padding:12px 16px 12px clamp(20px,4vw,52px);border-bottom:1px solid rgba(20,22,31,.08)}
+.sheet-links{display:flex;flex-wrap:wrap;gap:8px}
+.sheet-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600;font-size:.9rem;text-decoration:none;transition:background .25s,transform .25s}
+.sheet-links a:hover,.sheet-links a:focus-visible{background:var(--accent);transform:translateY(-2px)}
+.sheet .story .link{display:none}
+.clip{margin-top:16px}
+.clip{text-align:center}
+.clip video{display:block;width:auto;max-width:100%;height:min(64vh,560px);margin:0 auto;border-radius:18px;background:#000}
+.clip figcaption{margin-top:10px;font-size:.85rem;color:var(--muted)}
+.sheet-close{position:relative;flex:none;margin-left:auto;width:46px;height:46px;border-radius:50%;border:1px solid rgba(20,22,31,.25);background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;transition:background .25s,color .25s,opacity .3s}
 .sheet-close:hover,.sheet-close:focus-visible{background:var(--ink);color:var(--paper)}
 .sheet-body{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .sheet .wrap{padding:0 clamp(20px,4vw,52px)}
 .sheet .test{padding:clamp(30px,5vw,56px) 0 clamp(40px,6vw,64px);border-top:0;background:transparent}
-.sheet .test-head{grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,36px);padding-right:44px}
+.sheet .test-head{grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,36px)}
 .sheet .test-no{font-size:clamp(3.4rem,8vw,6rem)}
 .sheet .stories{margin-left:0}
 .sheet .story{background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 30px -20px rgba(20,22,31,.3)}
 .sheet .test-head,.sheet .story,.sheet-close{opacity:0;transform:translateY(40px)}
 .sheet-close{transform:none}
-.sheet.up .sheet-close{opacity:1;transition-delay:.35s}
+.sheet-links{opacity:0;transition:opacity .3s}
+.sheet.up .sheet-close,.sheet.up .sheet-links{opacity:1;transition-delay:.35s}
 .sheet.up .test-head,.sheet.up .story{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
 .sheet.up .test-head{animation-delay:.32s}
 .sheet.up .story:nth-child(1){animation-delay:.44s}
@@ -188,8 +196,13 @@ html.locked{overflow:hidden}
 .venture::before{content:"";position:absolute;inset:auto -15% -30% auto;width:55%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(226,80,43,.4),transparent 65%);pointer-events:none}
 .venture .cv-head h2 em{color:var(--accent-2)}
 .venture .cv-head p{color:rgba(244,239,230,.68)}
-.vent{position:relative;border:1px solid rgba(244,239,230,.18);border-radius:26px;padding:clamp(24px,3.5vw,40px);background:rgba(244,239,230,.04)}
-.vent + .proj-grid{margin-top:18px}
+.vent{position:relative;border:1px solid rgba(244,239,230,.18);border-radius:26px;padding:clamp(24px,3.5vw,40px);background:#20232f}
+.vstack{display:grid}
+.vstack .vent{position:sticky;margin-bottom:28px;box-shadow:0 -18px 40px -22px rgba(0,0,0,.7);transform-origin:50% 0}
+.vstack .vent:last-child{margin-bottom:0}
+.wave{display:block;width:100%;height:clamp(40px,5vw,70px);color:var(--ink);margin-bottom:-1px;background:var(--paper)}
+.wave.flip{transform:scaleY(-1);margin:-1px 0 0;background:var(--paper)}
+.wave + .cv-sec{border-top:0}
 .vent-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 .venture h3{font-size:clamp(1.6rem,3vw,2.3rem)}
 .vent-lede{margin-top:14px;color:rgba(244,239,230,.82);max-width:62ch}
@@ -201,7 +214,6 @@ html.locked{overflow:hidden}
 .v-card.wide{grid-column:span 2}
 .v-card .n{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,4vw,3.1rem);letter-spacing:-.04em;color:var(--accent-2);line-height:1}
 .v-card p{margin-top:10px;color:rgba(244,239,230,.8);font-size:.93rem}
-.proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .vent ul{list-style:none;margin-top:16px}
 .vent li{padding:10px 0 10px 22px;position:relative;border-top:1px dashed rgba(244,239,230,.16);color:rgba(244,239,230,.85);font-size:.95rem}
 .vent li::before{content:"";position:absolute;left:0;top:21px;width:12px;height:2px;background:var(--accent-2)}
@@ -251,7 +263,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* RESPONSIVE */
 @media (max-width:860px){
-  .cv-head,.job,.creds,.edu-list,.proj-grid{grid-template-columns:1fr}
+  .cv-head,.job,.creds,.edu-list{grid-template-columns:1fr}
   .skills-grid{grid-template-columns:1fr}
   .v-grid{grid-template-columns:1fr 1fr}
   .sheet .test-head{grid-template-columns:1fr;gap:8px}
@@ -313,8 +325,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <a class="placard" href="#client"><span class="p-no">01</span><span class="p-name">The client test</span><span class="p-q">Would you put me in front of your client?</span><span class="p-a">ZS · PepsiCo · Triveni</span></a>
           <a class="placard" href="#raise-the-bar"><span class="p-no">02</span><span class="p-name">Raise the bar</span><span class="p-q">Would I make the team around me more effective?</span><span class="p-a">ZS · PepsiCo</span></a>
           <a class="placard" href="#learning"><span class="p-no">03</span><span class="p-name">The learning test</span><span class="p-q">Can I learn something new and build on it?</span><span class="p-a">Restaurant Growth Planner</span></a>
-          <a class="placard" href="#animal"><span class="p-no">04</span><span class="p-name">The animal test</span><span class="p-q">Do I take the work further than I need to?</span><span class="p-a">Shiprocket · Founder's Office</span></a>
-          <a class="placard" href="#sunday"><span class="p-no">05</span><span class="p-name">The Sunday test</span><span class="p-q">Would you come in on a Sunday because I was there?</span><span class="p-a">TBM Stories</span></a>
+          <a class="placard" href="#animal"><span class="p-no">04</span><span class="p-name">The animal test</span><span class="p-q">How far will I go to make something work?</span><span class="p-a">Lightning · Shiprocket</span></a>
+          <a class="placard" href="#sunday"><span class="p-no">05</span><span class="p-name">The Sunday test</span><span class="p-q">Would you come in on a Sunday because I was there?</span><span class="p-a">Recovery Company</span></a>
           <a class="placard" href="#contrarian"><span class="p-no">06</span><span class="p-name">The contrarian test</span><span class="p-q">What do I believe that few people agree with?</span><span class="p-a">Virtual Retail OS</span></a>
           <a class="placard" href="#airport"><span class="p-no">07</span><span class="p-name">The airport test</span><span class="p-q">Stuck at an airport, would you be glad I was there?</span><span class="p-a">Recovery Company</span></a>
         </div>
@@ -403,6 +415,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </section>
 
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 70V34C240-6 480 62 720 40S1200-8 1440 30V70Z"/></svg>
   <!-- VENTURES & PROJECTS -->
   <section class="cv-sec venture" id="ventures" aria-labelledby="venture-title">
     <div class="wrap">
@@ -411,7 +424,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <p>One brand that's live, one company being built, and one prototype of where I think shopping is going.</p>
       </div>
 
-      <article class="vent reveal">
+      <div class="vstack">
+      <article class="vent">
         <div class="vent-top">
           <h3>Recovery Company</h3>
           <div class="v-meta"><span class="chip">Co-founder</span><span class="chip">Jul’26 – Present</span><span class="chip">Live on Shopify</span></div>
@@ -427,20 +441,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <a class="v-link" href="https://www.recoverycompany.in/" target="_blank" rel="noopener noreferrer">Visit Recovery Company →</a>
       </article>
 
-      <div class="proj-grid">
-        <article class="vent proj reveal">
+        <article class="vent">
           <div class="vent-top">
-            <h3>Founder's Office</h3>
+            <h3>Lightning, by Founder's Office</h3>
             <div class="v-meta"><span class="chip">Co-founder</span><span class="chip">Early stage</span></div>
           </div>
-          <p class="vent-lede">A WhatsApp back office for solo founders who sell on Amazon, co-founded with Ankit Singhal. We shaped the strategy together, and I'm leading the build.</p>
+          <p class="vent-lede">Lightning is a WhatsApp back office for solo founders who sell on Amazon, from Founder's Office, which I co-founded with Ankit Singhal. We shaped the strategy together, and I'm leading the build.</p>
           <ul>
             <li><b>Recover money first.</b> It finds what marketplaces owe sellers, shows profit by product and region, and does the follow-up work.</li>
             <li><b>Then become the record.</b> With access to sales, fees and settlements, it becomes the seller's reconciled books, which makes it hard to replace.</li>
             <li><b>Next.</b> A pre-seed pitch to VCs; Amazon first, then Flipkart, Meesho and quick commerce.</li>
           </ul>
         </article>
-        <article class="vent proj reveal">
+        <article class="vent">
           <div class="vent-top">
             <h3>Virtual Retail OS</h3>
             <div class="v-meta"><span class="chip">Solo build</span><span class="chip">Prototype</span></div>
@@ -450,12 +463,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
             <li><b>Walk the aisles.</b> Stores, shelves and campaign ads laid out as a market hall you move through.</li>
             <li><b>Why.</b> I think online shopping will move from phone screens to eyewear, and exploring will matter again.</li>
           </ul>
-          <a class="v-link" href="https://virtual-retail-os.vercel.app" target="_blank" rel="noopener noreferrer">Open the prototype →</a>
+          <a class="v-link" href="https://virtual-retail-os.vercel.app" target="_blank" rel="noopener noreferrer">Try the prototype →</a>
         </article>
       </div>
     </div>
   </section>
 
+  <svg class="wave flip" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 70V34C240-6 480 62 720 40S1200-8 1440 30V70Z"/></svg>
   <!-- SKILLS -->
   <section class="cv-sec" id="skills" aria-labelledby="skills-title">
     <div class="wrap">
@@ -552,7 +566,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </main>
 
 <dialog class="sheet" aria-label="Test details">
-  <div class="sheet-bar"><span class="sheet-grip" aria-hidden="true"></span><button class="sheet-close" type="button" aria-label="Close">&times;</button></div>
+  <div class="sheet-bar"><div class="sheet-links"></div><button class="sheet-close" type="button" aria-label="Close">&times;</button></div>
   <div class="sheet-body">
   <!-- 1. CLIENT -->
   <section class="test" id="client" hidden aria-labelledby="t1">
@@ -562,23 +576,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div>
           <p class="test-name">The client test</p>
           <h2 id="t1">Would you put me in front of your client?</h2>
-          <p class="source">Adapted from the <a href="https://caseinterview.com/airplane-test" target="_blank" rel="noopener noreferrer">airplane test</a> used in consulting hiring, which asks whether a candidate is "client safe".</p>
+          <p class="source">The question consulting firms answer with the case interview, as <a href="https://www.preplounge.com/en/blog/consulting/interview/case-interview" target="_blank" rel="noopener noreferrer">PrepLounge's case interview guide</a> puts it: "Would I be happy to put this candidate in front of a client?"</p>
           <p class="intro">For me, it starts with listening: understand the request, find the need behind it, then deliver.</p>
         </div>
       </div>
       <div class="stories">
+        <article class="story">
+          <h3>PepsiCo: benchmark against real threats</h3>
+          <p>Key account managers set prices by benchmarking against competitor products. But not every product on a competitor list is a real threat to our sales.</p>
+          <p>I used regression on sales and price data to test which competitors actually moved our sales, and focused the benchmarks on those. The account managers' pricing strategy then rested on the competitors that mattered.</p>
+          <p class="result">Competitor-benchmarking accuracy improved by <b>36%</b>.</p>
+          <p class="note">I owned end-to-end stakeholder engagement and delivered price elasticity analysis for 180 SKUs across the USA. Pricing decisions built on this analysis generated $4M in incremental sales. I received PepsiCo's "Acting as Owner" SMILES award for stakeholder engagement and project initiatives.</p>
+        </article>
         <article class="story">
           <h3>ZS: look beyond the request</h3>
           <p>A client wanted patients to keep using its support app for longer. I compared app use across its three patient-service areas to see where it was strongest and weakest.</p>
           <p>I recommended moving sales-force support from women's health to oncology. After the change, the team called patients to hear what worked and what didn't, and to explain the app's features.</p>
           <p class="result">App use rose by <b>4%</b>, and patient drop-off from the drug fell by <b>2%</b>.</p>
           <p class="note">I was promoted to Associate Consultant for high client satisfaction and led a team of six on marketing mix projects. In 2024, I was 1 of 35+ associate consultants selected to represent the ZS India team at the client's location in Chicago.</p>
-        </article>
-        <article class="story">
-          <h3>PepsiCo: give account managers insights more often</h3>
-          <p>I restructured how we produced pricing insights for 40 key account managers, our internal stakeholders. They could then plan monthly instead of quarterly.</p>
-          <p class="result">From <b>quarterly</b> to <b>monthly</b> pricing strategy for 40 account managers.</p>
-          <p class="note">I owned end-to-end stakeholder engagement and delivered price elasticity analysis for 180 SKUs across the USA. Pricing decisions built on this analysis generated $4M in incremental sales. I received PepsiCo's "Acting as Owner" SMILES award for stakeholder engagement and project initiatives.</p>
         </article>
         <article class="story">
           <h3>Triveni Public School: listen before advising</h3>
@@ -604,6 +619,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
       <div class="stories">
         <article class="story">
+          <h3>PepsiCo: fix a problem nobody asked me to fix</h3>
+          <p>Our pricing models covered seven drinks categories. Each had to be started by hand, so progress depended on someone being there to start the next one.</p>
+          <p>Nobody had asked for a fix. I built a Python and AI tool that runs the models in sequence, starting each one when the last finishes.</p>
+          <p class="result">Each quarter's run now takes <b>10 days instead of 20</b>, saving about 40 hours a quarter, or <b>160 hours a year</b>.</p>
+        </article>
+        <article class="story">
+          <h3>PepsiCo: give account managers insights more often</h3>
+          <p>I restructured how we produced pricing insights for 40 key account managers, our internal stakeholders. They could then plan monthly instead of quarterly.</p>
+          <p class="result">From <b>quarterly</b> to <b>monthly</b> pricing strategy for 40 account managers.</p>
+                  </article>
+        <article class="story">
           <h3>ZS: save time across six teams</h3>
           <p>At ZS, I replaced manual reporting with tools that whole teams could use.</p>
           <ul>
@@ -611,12 +637,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
             <li><b>Nine manual reports became one dashboard.</b> Six teams used the same Power BI dashboard, saving $135K a year.</li>
           </ul>
           <p class="result"><b>2,000+</b> hours and <b>$135K</b> saved every year, across six teams, not just one.</p>
-        </article>
-        <article class="story">
-          <h3>PepsiCo: fix a problem nobody asked me to fix</h3>
-          <p>Our pricing models covered seven drinks categories. Each had to be started by hand, so progress depended on someone being there to start the next one.</p>
-          <p>Nobody had asked for a fix. I built a Python and AI tool that runs the models in sequence, starting each one when the last finishes.</p>
-          <p class="result">Each quarter's run now takes <b>10 days instead of 20</b>, saving about 40 hours a quarter, or <b>160 hours a year</b>.</p>
         </article>
       </div>
     </div>
@@ -642,6 +662,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <p><b>The first version wasn't good enough.</b> It treated the effect of ads as cause and effect. It could also give a price-sensitivity number without enough evidence. The rebuild addressed both problems.</p>
           <p>Now, when past prices haven't varied enough, it says so: <i>"Insufficient variation to estimate reliable price elasticity."</i> It doesn't use a made-up number to make a decision. Each restaurant's data and models stay separate, and an admin must approve the results before they're published.</p>
           <p class="note">Not affiliated with or endorsed by Talabat.</p>
+          <a class="link" href="https://restaurant-growth-demo.vercel.app" target="_blank" rel="noopener noreferrer">Try the Growth Planner →</a>
         </article>
       </div>
     </div>
@@ -654,11 +675,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="test-no" aria-hidden="true">04</div>
         <div>
           <p class="test-name">The animal test</p>
-          <h2 id="t4">Do I take the work further than I need to?</h2>
+          <h2 id="t4">How far will I go to make something work?</h2>
           <p class="source">A startup hiring test from Paul Graham's essay <a href="https://paulgraham.com/start.html" target="_blank" rel="noopener noreferrer">"How to Start a Startup"</a>.</p>
         </div>
       </div>
       <div class="stories">
+        <article class="story">
+          <h3>Lightning: a founder's office on WhatsApp <span class="pill">Early stage</span></h3>
+          <p class="role">Founder's Office · Co-founder, leading the build</p>
+          <p>Ankit Singhal and I co-founded Founder's Office. Lightning is what we're building: a back office for solo founders who sell on Amazon in India. We shaped the strategy together, and I'm leading the build.</p>
+          <p><b>The problem.</b> A one- or two-person brand runs on 15 to 25 tools: Seller Central, shipping, payments, ads, tax and spreadsheets. The founder ends up as the link between them, moving data by hand. Money leaks in the gaps: lost or damaged inventory, wrong fees and unreimbursed returns. Claiming it back is manual, so most small sellers don't.</p>
+          <p><b>What Lightning will do.</b> No new dashboard. The founder talks to it on WhatsApp, and the work happens behind the chat.</p>
+          <ul>
+            <li><b>Recover money owed.</b> A planned message: "₹6,400 recoverable across 9 items. 3 expire in 11 days. Approve filing?" One tap, and the claims are filed.</li>
+            <li><b>Show real profit</b> by product, channel and region, so a founder can see what loses money and where.</li>
+            <li><b>Watch fees, ads and tax.</b> Flag fee changes, judge ads on profit rather than ROAS, and keep GST and books ready for the CA.</li>
+            <li><b>Make honest calls.</b> Such as telling a founder to stop reordering a product that has lost money for weeks, and how much cash that frees.</li>
+          </ul>
+          <p><b>Why it's hard to copy.</b> Amazon's own seller assistant works for Amazon: it won't tell sellers Amazon owes them money, or to cut Amazon ad spend. Lightning is paid on outcomes, a share of what it recovers, so it only wins when the seller keeps more. The moat builds in three steps:</p>
+          <ol>
+            <li><b>Recovery first.</b> It pays for itself from day one, and it needs access to sales, fees and settlements.</li>
+            <li><b>Then the record.</b> That access lets it become the seller's reconciled books. After a year of history, leaving means rebuilding all of it.</li>
+            <li><b>Then shared learning.</b> Patterns across many sellers, which no tool working from one seller's login can learn.</li>
+          </ol>
+          <p class="note">We're backing each problem with evidence first, from official policies, news coverage and real seller complaints, and preparing a pre-seed pitch to VCs for a grant. Amazon first, then Flipkart, Meesho and quick commerce.</p>
+        </article>
         <article class="story">
           <h3>Shiprocket: a strategy built from the filings up</h3>
           <p>For a Masters' Union strategy project, our six-person group had to recommend Shiprocket's next move. I led the research and the strategy.</p>
@@ -671,17 +712,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           </ul>
           <p class="result">Our group won the presentation competition for <b>best idea</b> and <b>best strategy</b> with this plan.</p>
           <p class="note">Group 1: Mokssh Jaiin, Siddharth Srivastava, Khyati Chaturvedi, Sumit Singh, Shirin Kaul and Bhaavan Nimmagadda. Student project, not commissioned or adopted by Shiprocket.</p>
-        </article>
-        <article class="story">
-          <h3>Founder's Office: a back office for marketplace sellers <span class="pill">Early stage</span></h3>
-          <p class="role">Co-founder · leading the build</p>
-          <p>Ankit Singhal and I co-founded Founder's Office for solo founders who sell online in India, starting with Amazon. We shaped the strategy together, and I'm leading the build. These founders run their business across many separate tools. Many don't know their real profit on each product, or when a marketplace owes them money.</p>
-          <p>Instead of another dashboard, it works through WhatsApp, like having a founder's office: it finds money owed, shows profit by product and region, and does the follow-up work.</p>
-          <ul>
-            <li><b>Built to be hard to replace.</b> It starts by recovering money sellers are owed. That needs access to their sales, fees and settlements, so it can then become their reconciled record of sales, fees and tax. Removing it would mean losing their books, history and claims at once.</li>
-            <li><b>Proving the problem first.</b> Before pitching, we're backing each problem with evidence: official policies, news coverage and real seller complaints.</li>
-          </ul>
-          <p class="note">We're preparing a pre-seed pitch to VCs for a grant. Amazon first, then Flipkart, Meesho and quick commerce.</p>
         </article>
       </div>
     </div>
@@ -696,15 +726,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <p class="test-name">The Sunday test</p>
           <h2 id="t5">Would you come into the office on a Sunday because I was there?</h2>
           <p class="source">A hiring test associated with Stripe, described in Sam Altman's <a href="https://blog.samaltman.com/how-to-hire" target="_blank" rel="noopener noreferrer">"How to hire"</a>.</p>
-          <p class="intro">You'd have to answer that one. What I can show you is how I like to spend time with people: asking what they're building and what they've learned.</p>
+          <p class="intro">You'd have to answer that one. Here's what I've done when the work needed it.</p>
         </div>
       </div>
       <div class="stories">
         <article class="story">
-          <h3>TBM Stories: The Builders' Mindset</h3>
-          <p>Ankit Singhal and I created TBM Stories to learn from founders and young builders. We ask about their experiences and how those lessons could help us build our own ideas.</p>
-          <p>We've recorded conversations, but haven't released any yet. They're planned as a podcast on YouTube.</p>
-          <p class="note">Hosted by Ankit Singhal &amp; Bhaavan Nimmagadda.</p>
+          <h3>Recovery Company: shipping at 3 a.m.</h3>
+          <p class="role">Co-founder</p>
+          <p>For a month straight, we shipped orders until 3 or 4 in the morning to keep the business going.</p>
+          <figure class="clip">
+            <video controls playsinline preload="metadata" src="assets/recovery-co-night-shift.mp4"></video>
+            <figcaption>3 a.m. at Recovery Company, packing and shipping orders.</figcaption>
+          </figure>
+          <p>So coming in on a Sunday to lift a project comes naturally to me. I'd be the one rallying others to join, and showing them what the extra effort earns.</p>
+          <a class="link" href="https://www.recoverycompany.in/" target="_blank" rel="noopener noreferrer">Visit Recovery Company →</a>
         </article>
       </div>
     </div>
@@ -873,7 +908,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   /* FOCUS CARD: the clicked placard grows into a centred glass panel; the page blurs and steps back */
   (function(){
     var sheet=document.querySelector('.sheet');if(!sheet)return;
-    var body=sheet.querySelector('.sheet-body'),main=document.querySelector('main'),panels=[].slice.call(sheet.querySelectorAll('.test'));
+    var links=sheet.querySelector('.sheet-links'),body=sheet.querySelector('.sheet-body'),main=document.querySelector('main'),panels=[].slice.call(sheet.querySelectorAll('.test'));
     var last=null,timer,hidden=null,from=null,box=null;
     function toRect(rc){return 'translate('+(rc.left-box.left).toFixed(1)+'px,'+(rc.top-box.top).toFixed(1)+'px) scale('+(rc.width/box.width).toFixed(4)+','+(rc.height/box.height).toFixed(4)+')';}
     function reveal(){if(hidden){hidden.style.visibility='';hidden=null;}}
@@ -883,6 +918,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       var card=document.querySelector('.placard[href="#'+id+'"]');
       from=card?card.getBoundingClientRect():null;
       panels.forEach(function(p){p.hidden=p!==panel;});
+      links.textContent='';
+      [].forEach.call(panel.querySelectorAll('a.link'),function(a){
+        var b=document.createElement('a');b.href=a.href;b.target='_blank';b.rel='noopener noreferrer';
+        b.textContent=a.textContent.replace(/\s*→\s*$/,'')+' ↗';links.appendChild(b);
+      });
       last=trigger||document.activeElement;
       sheet.classList.remove('anim','up');sheet.style.transform='';sheet.style.opacity='';
       if(!sheet.open){main.style.transformOrigin='50% '+(scrollY+innerHeight/2-main.offsetTop)+'px';sheet.showModal();}
@@ -902,6 +942,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     }
     function close(after){
       if(!sheet.open)return;
+      [].forEach.call(sheet.querySelectorAll('video'),function(v){v.pause();});
       sheet.classList.remove('up');html.classList.remove('focus');
       if(!reduce){if(from&&from.width&&hidden)sheet.style.transform=toRect(from);else sheet.style.opacity='0';}
       history.replaceState(null,'',location.pathname+location.search);
@@ -925,24 +966,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     if(location.hash)open(location.hash.slice(1));
   })();
 
-  /* CARD STACK: each job card sticks once read, and the next one slides over it */
-  (function(){
-    var jobs=[].slice.call(document.querySelectorAll('.job'));if(jobs.length<2)return;
-    function place(){jobs.forEach(function(j,i){j.style.top=Math.min(84+i*16,innerHeight-j.offsetHeight-16)+'px';});stack();}
+  /* CARD STACKS: each card sticks once read, and the next one slides over it (jobs, then ventures) */
+  [['.jobs','.job'],['.vstack','.vent']].forEach(function(sel){
+    var host=document.querySelector(sel[0]);if(!host)return;
+    var cards=[].slice.call(host.querySelectorAll(sel[1]));if(cards.length<2)return;
     function stack(){
       if(reduce)return;
-      for(var i=0;i<jobs.length-1;i++){
-        var a=jobs[i].getBoundingClientRect(),b=jobs[i+1].getBoundingClientRect();
+      for(var i=0;i<cards.length-1;i++){
+        var a=cards[i].getBoundingClientRect(),b=cards[i+1].getBoundingClientRect();
         var p=Math.min(1,Math.max(0,(a.bottom-b.top)/a.height));
-        jobs[i].style.scale=String(1-.05*p);
+        cards[i].style.scale=String(1-.05*p);
       }
     }
+    function place(){cards.forEach(function(c,i){c.style.top=Math.min(84+i*16,innerHeight-c.offsetHeight-16)+'px';});stack();}
     var ticking=false;
     addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;stack();});}},{passive:true});
     addEventListener('resize',place);
-    if('ResizeObserver' in window){var ro=new ResizeObserver(place);jobs.forEach(function(j){ro.observe(j);});}
+    if('ResizeObserver' in window){var ro=new ResizeObserver(place);cards.forEach(function(c){ro.observe(c);});}
     place();
-  })();
+  });
 
   if(reduce)return;
   /* SplitText (React Bits style) on the hero headline */
