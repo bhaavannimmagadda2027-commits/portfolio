@@ -495,12 +495,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ORBIT: the seven placards circle the portrait; scrolling turns the ring left to right */
+  /* ORBIT: the seven placards circle the portrait; scrolling turns the ring right to left */
   (function(){
     var hero=document.querySelector('.hero'),stage=document.querySelector('.stage'),orbit=document.querySelector('.orbit');
     if(!hero||!orbit)return;
     var cards=[].slice.call(orbit.querySelectorAll('.placard')),N=cards.length,TAU=Math.PI*2;
-    var offset=Math.PI/N; /* face clear at the start: 01 front-right, 02 front-left */
+    var offset=Math.PI/N; /* face clear at the start: 01 front-left, 02 front-right */
     var rx=300,ry=50,cy=0,cur=0,target=0,running=false;
     function measure(){
       var w=orbit.clientWidth,h=orbit.clientHeight,mobile=innerWidth<=860;
@@ -510,7 +510,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     }
     function layout(rot){
       for(var i=0;i<N;i++){
-        var t=-i*TAU/N+offset+rot,s=Math.sin(t),c=Math.cos(t),k=(c+1)/2;
+        var t=i*TAU/N-offset-rot,s=Math.sin(t),c=Math.cos(t),k=(c+1)/2;
         var x=s*rx,y=cy+c*ry,sc=.68+.32*k;
         var el=cards[i];
         el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) perspective(900px) rotateY('+(-s*32).toFixed(1)+'deg) scale('+sc.toFixed(3)+')';
